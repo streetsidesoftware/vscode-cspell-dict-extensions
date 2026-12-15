@@ -18,10 +18,10 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 ## A new extension
 
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
-`ci: Update README / Extensions List` PR. It adds the extension to the README lists and to `release-please-config.json`.
-It also adds the extension to the Publish and Set Prerelease workflows. That PR releases nothing. Once it merges,
-release-please includes the extension in its next release PR, with the extension's first `feat:` commit. Merging that
-release PR publishes the first release.
+`ci: Update README, Extension Lists and Config Schema` PR. It adds the extension to the README lists and to
+`release-please-config.json`. It also adds the extension to the Publish and Set Prerelease workflows. That PR releases
+nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
+`feat:` commit. Merging that release PR publishes the first release.
 
 ## Pre-release mode
 
@@ -56,22 +56,26 @@ Two workflows run release-please after every merge to `main`:
 - **`release-please`:** creates the releases and tags once the release PR is merged.
 
 Both start at the same time. So right after a release, a new release PR can open that repeats the extensions just
-released. Close it instead of merging it.
+released. Don't merge it. The next `feat:` or `fix:` merge corrects it.
 
 ## Publishing
 
 Merging the release PR pushes a `vscode-cspell-dict-extensions@<version>` tag, which starts the " 📢 Publish" workflow.
 It publishes every released extension to the VS Code Marketplace and Open VSX, with each extension's pre-release
-setting. The stores skip the versions they already have. A new extension isn't included until its first release.
+setting. The stores skip the versions they already have.
 
-If an extension fails to publish, the others continue. Fix the cause, then run the " 📢 Publish" workflow on `main` from
-the Actions tab. Choose one extension, or `all` to publish whatever is still missing. Do this before merging other
-changes to those extensions. Otherwise, the changes are published under the old version number.
+If an extension fails to publish, the others continue. Fix the cause, then run the " 📢 Publish" workflow from the
+Actions tab:
+
+- **Branch or tag:** choose the release's `vscode-cspell-dict-extensions@<version>` tag, which has exactly the released
+  files. `main` can have newer changes, which would be published under the old version number.
+- **Extension:** choose one extension, or `all` to publish whatever is still missing. `all` leaves out a new extension
+  until its first release. Don't choose one by name before then, because that publishes its `0.0.1`.
 
 ## Store access
 
 - **VS Code Marketplace:** the workflow publishes through
-  [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing),
+  [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace),
   with no stored token. The `streetsidesoftware` publisher has a Trusted Publishing policy for this repository that
   names `publish.yml`. Don't rename that file or call it from another workflow.
 - **Open VSX:** the `OVSX_TOKEN` secret is an [Open VSX access token](https://open-vsx.org/user-settings/tokens) for the
