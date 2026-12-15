@@ -23,6 +23,10 @@ After a new extension's pull request merges, the " 🔗 Update Extension Lists" 
 nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
 `feat:` commit. Merging that release PR publishes the first release.
 
+Release tags start the Publish workflow. Its `on.push.tags` list covers every package name that starts with
+`code-spell-checker-`. For any other name, add a pattern to the list by hand, such as `avro@*`. Without it, the release
+isn't published.
+
 ## Pre-release mode
 
 While an extension's `package.json` has `"vsce": { "preRelease": true }`, every release of it is published as a

@@ -78,6 +78,7 @@ on:
           - extensions/win32
   push:
     tags:
+      - "avro@*"
       - "code-spell-checker-*@*"
       - "hunspell@*"
       - "timestamp-hover@*"
