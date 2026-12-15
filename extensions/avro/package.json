@@ -33,7 +33,7 @@
   "files": [
     "LICENSE",
     "CHANGELOG.md",
-    "images/avro-logo.png",
+    "images/icon.png",
     "language-configuration.json",
     "snippets.json",
     "syntaxes/avro.tmLanguage.json"
@@ -89,7 +89,7 @@
   "engines": {
     "vscode": "^1.125.0"
   },
-  "icon": "images/avro-logo.png",
+  "icon": "images/icon.png",
   "capabilities": {
     "virtualWorkspaces": true,
     "untrustedWorkspaces": {
