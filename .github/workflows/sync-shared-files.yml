@@ -1,7 +1,8 @@
-name: " 🪶 Sync Avro Grammar"
+name: " 🔗 Sync Shared Files"
 
-# Copy the Avro extension's grammar from its own repository, and open a pull request with any change.
-# Its `fix:` title releases the Avro extension.
+# Copy the files that come from other repositories, and open a pull request with any change.
+# A package that has such files copies them with its `sync:files` script.
+# Its `chore:` title releases nothing. To release the extensions it changes, retitle it `fix:` before merging.
 
 on:
   schedule:
@@ -21,7 +22,7 @@ env:
   NPM_CONFIG_AUDIT: false
 
 jobs:
-  sync-avro-grammar:
+  sync-shared-files:
     if: github.repository_owner == 'streetsidesoftware'
     runs-on: ubuntu-latest
     steps:
@@ -38,23 +39,26 @@ jobs:
 
       - run: npm ci
 
-      - name: Copy the grammar
-        working-directory: extensions/avro
+      - name: Copy the files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run sync:grammar
+        run: npm run sync:files
+
+      # The PR action looks for changes with `git diff`, which skips new files.
+      - name: Include new files
+        run: git add --intent-to-add .
 
       # Uses the automation app, so that the pull request's own workflows run.
       - name: Create PR
         uses: streetsidesoftware/actions/.github/actions/pr@v1
         with:
-          commit-message: "fix: update the Avro syntax highlighting"
-          branch: sync-avro-grammar
+          commit-message: "chore: sync shared files"
+          branch: sync-shared-files
           base: main
-          title: "fix: update the Avro syntax highlighting"
+          title: "chore: sync shared files"
           body: |
-            ## Summary
+            Copies the files that come from other repositories. Edit them there, not here.
 
-            Updates the syntax highlighting of Avro IDL files to the latest version of [Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage).
+            This title releases nothing. To release the extensions this changes, retitle it `fix:` before merging.
           app_id: ${{ secrets.AUTOMATION_APP_ID }}
           app_private_key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
