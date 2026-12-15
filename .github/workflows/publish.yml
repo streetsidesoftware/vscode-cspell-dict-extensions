@@ -4,7 +4,7 @@ name: " 📢 Publish"
 # that publishes its extension. A manual run publishes one extension or all of them. The stores skip the versions they
 # already have.
 #
-# The Marketplace's Trusted Publishing policy names this file. Don't rename it or call it from another workflow.
+# Trusted Publishing on both stores names this file. Don't rename it or call it from another workflow.
 
 on:
   workflow_dispatch:
@@ -119,7 +119,7 @@ jobs:
       - list_extensions
     permissions:
       contents: read
-      id-token: write # Trusted Publishing to the VS Code Marketplace
+      id-token: write # Trusted Publishing to both stores
     strategy:
       # One extension's failure must not cancel the others.
       fail-fast: false
@@ -166,10 +166,17 @@ jobs:
         if: ${{ env.PUB_FAIL_VSCE }}
         run: echo "::error title=VSCE::Failed to Publish $EXTENSION_NAME to VS Code Marketplace."
 
+      # Open VSX needs a trusted publisher for each extension, which can only be registered after the extension's first
+      # release. Without one, publish with the token.
       - name: Publish OVSX
+        env:
+          OVSX_TOKEN: ${{ secrets.OVSX_TOKEN }}
         run: |
           cd $EXTENSION_DIR
-          npx ovsx publish extension.vsix --skip-duplicate -p ${{ secrets.OVSX_TOKEN }} || echo "PUB_FAIL_OVSX=true" >> $GITHUB_ENV
+          if ! npx ovsx publish extension.vsix --skip-duplicate --trusted-publishing; then
+            echo "::warning title=OVSX::Trusted Publishing failed for $EXTENSION_NAME on Open VSX. Publishing with the token instead."
+            npx ovsx publish extension.vsix --skip-duplicate -p "$OVSX_TOKEN" || echo "PUB_FAIL_OVSX=true" >> $GITHUB_ENV
+          fi
 
       - name: Check Publish Result OVSX
         if: ${{ env.PUB_FAIL_OVSX }}
