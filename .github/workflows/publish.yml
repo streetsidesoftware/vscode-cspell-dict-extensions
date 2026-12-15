@@ -1,8 +1,8 @@
 name: " 📢 Publish"
 
-# Publishes to the VS Code Marketplace and Open VSX. A release publishes every released extension. A manual run can publish
-# one extension or all of them. The stores skip the versions they already have, so after a failure, run it again to
-# publish what is still missing.
+# Publishes to the VS Code Marketplace and Open VSX. A release publishes every released extension. A manual run can
+# publish one extension or all of them. The stores skip the versions they already have, so after a failure, run it again
+# to publish what is still missing.
 #
 # The Marketplace's Trusted Publishing policy names this file. Don't rename it or call it from another workflow.
 
@@ -104,7 +104,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # The manifest has an extension once it is released. A new extension that waits for its first release isn't in it.
+      # `all` is every extension in the manifest. A new extension isn't in it until its first release.
       - name: List Extensions
         id: list
         env:
