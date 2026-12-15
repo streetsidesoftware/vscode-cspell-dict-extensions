@@ -1,0 +1,61 @@
+name: " 🔗 Sync Shared Files"
+
+# Copy the files that come from other repositories, and open a pull request with any change.
+# A package that has such files copies them with its `sync:files` script.
+# The pull request's `chore:` title releases nothing. To release the extensions it changes, retitle it `fix:` before
+# merging.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Monday at 6 UTC
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+# Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
+env:
+  NPM_CONFIG_AUDIT: false
+
+jobs:
+  sync-shared-files:
+    if: github.repository_owner == 'streetsidesoftware'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+
+      - run: npm ci
+
+      - name: Copy the files
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:files
+
+      # Uses the automation app, so that the pull request's own workflows run.
+      - name: Create PR
+        uses: streetsidesoftware/actions/.github/actions/pr@v1
+        with:
+          commit-message: "chore: sync shared files"
+          branch: sync-shared-files
+          base: main
+          title: "chore: sync shared files"
+          body: |
+            Copies the files that come from other repositories. Edit them there, not here.
+
+            This title releases nothing. To release the extensions this changes, retitle it `fix:` before merging.
+          app_id: ${{ secrets.AUTOMATION_APP_ID }}
+          app_private_key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
