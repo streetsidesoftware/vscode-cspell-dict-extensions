@@ -2,6 +2,13 @@
 
 All notable changes to the "code-spell-checker-cspell-bundled-dictionaries" extension will be documented in this file.
 
+## [3.0.6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-cspell-bundled-dictionaries@3.0.5...code-spell-checker-cspell-bundled-dictionaries@3.0.6) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Medical Terms, Scientific Terms, Win32 and CSpell Bundled Dictionaries extensions icons that represent them ([#1851](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1851)) ([33a3d6a](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/33a3d6a292683b5c6d37cb5f8d95a0c3c3014310))
+
 ## [3.0.5](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-cspell-bundled-dictionaries@3.0.4...code-spell-checker-cspell-bundled-dictionaries@3.0.5) (2026-12-15)
 
 

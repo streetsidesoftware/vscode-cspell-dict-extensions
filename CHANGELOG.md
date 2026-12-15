@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.3.7](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.6...vscode-cspell-dict-extensions@8.3.7) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Medical Terms, Scientific Terms, Win32 and CSpell Bundled Dictionaries extensions icons that represent them ([#1851](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1851)) ([33a3d6a](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/33a3d6a292683b5c6d37cb5f8d95a0c3c3014310))
+* give the Timestamp Hover extension an icon that shows what it does ([#1854](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1854)) ([c66ab04](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/c66ab04b2bc61314cae4e851cec6366f13922afc))
+
 ## [8.3.6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.5...vscode-cspell-dict-extensions@8.3.6) (2026-12-15)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/timestamp-hover@2.0.1...timestamp-hover@2.0.2) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Timestamp Hover extension an icon that shows what it does ([#1854](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1854)) ([c66ab04](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/c66ab04b2bc61314cae4e851cec6366f13922afc))
+
 ## [2.0.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/timestamp-hover@2.0.0...timestamp-hover@2.0.1) (2026-12-15)
 
 
