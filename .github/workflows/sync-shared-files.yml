@@ -2,7 +2,8 @@ name: " 🔗 Sync Shared Files"
 
 # Copy the files that come from other repositories, and open a pull request with any change.
 # A package that has such files copies them with its `sync:files` script.
-# Its `chore:` title releases nothing. To release the extensions it changes, retitle it `fix:` before merging.
+# The pull request's `chore:` title releases nothing. To release the extensions it changes, retitle it `fix:` before
+# merging.
 
 on:
   schedule:
