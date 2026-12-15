@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.2.3](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-medical-terms@4.2.2...code-spell-checker-medical-terms@4.2.3) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Medical Terms, Scientific Terms, Win32 and CSpell Bundled Dictionaries extensions icons that represent them ([#1851](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1851)) ([33a3d6a](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/33a3d6a292683b5c6d37cb5f8d95a0c3c3014310))
+
 ## [4.2.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-medical-terms@4.2.1...code-spell-checker-medical-terms@4.2.2) (2026-12-15)
 
 
