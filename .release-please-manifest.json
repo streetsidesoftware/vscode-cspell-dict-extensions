@@ -59,6 +59,6 @@
     "extension-runtime": "1.0.1",
     "extensions/bengali": "1.0.0",
     "extensions/norwegian-nynorsk": "1.0.1",
-    "extensions/scottish-gaelic": "1.0.1",
-    "extensions/thai": "1.0.1"
+    "extensions/scottish-gaelic": "1.1.0",
+    "extensions/thai": "1.1.0"
 }
