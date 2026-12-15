@@ -5,6 +5,7 @@ cspell.json
 extensions/*/extension.js
 extensions/avro/syntaxes/**
 extensions/*/samples/**
+extensions/hunspell-syntax/syntaxes/**
 extension-tools/templates/create
 lerna.json
 package-lock.json
