@@ -24,8 +24,8 @@ nothing. Once it merges, release-please includes the extension in its next relea
 `feat:` commit. Merging that release PR publishes the first release.
 
 Before you merge that release PR, give the extension an icon of its own. The generator adds the icon that most of the
-extensions share, and the VS Code Marketplace has rejected new extensions with it as too similar to an existing icon.
-Replace `extensions/<name>/images/SpellCheck.png`, and keep the file name. For examples, see the
+extensions share. The VS Code Marketplace has rejected new extensions with that icon, because it's too similar to an
+existing one. Replace `extensions/<name>/images/SpellCheck.png`, and keep the file name. For examples, see the
 [Bengali](../extensions/bengali/images/SpellCheck.png) and
 [Medical Terms](../extensions/medical-terms/images/SpellCheck.png) icons.
 
