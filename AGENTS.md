@@ -64,10 +64,8 @@ them.
   `npm run extension-tools -- add|remove|set …`, which checks it and runs the sync, rather than by hand. Or edit the
   shared files in `extension-runtime/`, `extension-tools/templates/sync/` and `static/`, and commit only those: a
   workflow updates the extensions after the PR merges. Never edit the files the sync writes;
-  [Files the sync writes](docs/extension-anatomy.md#files-the-sync-writes) lists them. `avro`, `hunspell-syntax` and
-  `timestamp-hover` are maintained by hand, except the shared `package.json` fields, which the sync writes. Never edit
-  the grammar in `extensions/avro/syntaxes/`: it's a copy (see
-  [Extensions made by hand](docs/extension-anatomy.md#extensions-made-by-hand)).
+  [Files the sync writes](docs/extension-anatomy.md#files-the-sync-writes) lists them. `hunspell-syntax` and
+  `timestamp-hover` are maintained by hand, except the shared `package.json` fields, which the sync writes.
 - **New extensions:** create them with the generator, never by copying an extension, by following the `new-extension`
   skill: [`.claude/skills/new-extension/SKILL.md`](.claude/skills/new-extension/SKILL.md). A new dictionary is added to
   cspell-dicts first.

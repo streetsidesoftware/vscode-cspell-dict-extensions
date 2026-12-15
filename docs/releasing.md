@@ -23,10 +23,6 @@ After a new extension's pull request merges, the " 🔗 Update Extension Lists" 
 nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
 `feat:` commit. Merging that release PR publishes the first release.
 
-Release tags start the Publish workflow. Its `on.push.tags` list covers every package name that starts with
-`code-spell-checker-`. For any other name, add a pattern to the list by hand, such as `avro@*`. Without it, the release
-isn't published.
-
 ## Pre-release mode
 
 While an extension's `package.json` has `"vsce": { "preRelease": true }`, every release of it is published as a
@@ -36,7 +32,7 @@ Disabling it is a `fix:` commit, so the next release is a stable version above t
 
 ## Releasing a runtime change
 
-Every synced extension bundles the runtime into its `extension.js`, which is committed. `avro`, `hunspell-syntax` and
+Every synced extension bundles the runtime into its `extension.js`, which is committed. `hunspell-syntax` and
 `timestamp-hover` don't use it. On every pull request, the `autofix.ci` workflow rebuilds each `extension.js` and pushes
 any change to the pull request. So a runtime change that alters what an extension ships changes that extension's files
 in the same commit. A `fix:` or `feat:` commit then releases each of those extensions with that commit's bump and
