@@ -24,8 +24,8 @@ nothing. Once it merges, release-please includes the extension in its next relea
 `feat:` commit. Merging that release PR publishes the first release.
 
 Release tags start the Publish workflow. Its `on.push.tags` list covers every package name that starts with
-`code-spell-checker-`. For any other name, add a pattern to the list by hand, such as `avro@*`. Without it, the release
-isn't published.
+`code-spell-checker-`. For any other name, add a pattern to the list by hand in the extension's pull request, such as
+`avro@*`. Without it, the tag doesn't start a run, and the release has to be [published by hand](#publishing).
 
 ## Pre-release mode
 
