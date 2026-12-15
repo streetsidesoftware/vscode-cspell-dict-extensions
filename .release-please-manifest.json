@@ -1,5 +1,5 @@
 {
-    ".": "8.3.5",
+    ".": "8.3.6",
     "extensions/arabic": "1.0.3",
     "extensions/basque": "2.0.3",
     "extensions/bulgarian": "1.0.4",
@@ -15,7 +15,7 @@
     "extensions/german": "3.0.4",
     "extensions/greek": "2.0.3",
     "extensions/hebrew": "3.0.3",
-    "extensions/hunspell-syntax": "2.0.1",
+    "extensions/hunspell-syntax": "2.0.2",
     "extensions/italian": "2.0.3",
     "extensions/medical-terms": "4.2.2",
     "extensions/norwegian-bokmal": "1.0.4",
