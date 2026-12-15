@@ -117,5 +117,9 @@ workflow rebuilds it and pushes any change. Don't edit it.
 
 ## Extensions made by hand
 
-`hunspell-syntax` and `timestamp-hover` have no `extension.config.json`. The sync gives them only the shared
+`avro`, `hunspell-syntax` and `timestamp-hover` have no `extension.config.json`. The sync gives them only the shared
 `package.json` fields.
+
+The grammar in `extensions/avro/syntaxes/` is a copy from
+[Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage). Change it there, not here. To bring the copy up
+to date, run `npm run sync:grammar` in `extensions/avro/`.
