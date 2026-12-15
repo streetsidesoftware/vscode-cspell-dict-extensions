@@ -129,6 +129,8 @@ jobs:
     concurrency:
       group: publish-${{ matrix.extension.tag }}
       cancel-in-progress: false
+    env:
+      EXTENSION_DIR: ${{ matrix.extension.dir }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -143,11 +145,8 @@ jobs:
           npm ci
           npm run setup
       - name: Prepare Try to Release
-        env:
-          EXTENSION_DIR: ${{ matrix.extension.dir }}
         run: |
           echo $EXTENSION_DIR
-          echo EXTENSION_DIR=${{ matrix.extension.dir }} >> $GITHUB_ENV
           cd $EXTENSION_DIR
           echo EXTENSION_NAME=$(jq -r .name package.json ) >> $GITHUB_ENV
 
