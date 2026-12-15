@@ -44,10 +44,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run sync:files
 
-      # The PR action looks for changes with `git diff`, which skips new files.
-      - name: Include new files
-        run: git add --intent-to-add .
-
       # Uses the automation app, so that the pull request's own workflows run.
       - name: Create PR
         uses: streetsidesoftware/actions/.github/actions/pr@v1
