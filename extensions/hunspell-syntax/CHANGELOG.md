@@ -3,6 +3,13 @@ All notable changes to the "hunspell" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.0.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/hunspell@2.0.0...hunspell@2.0.1) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* add search keywords to the Hunspell and Timestamp Hover extensions ([#1839](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1839)) ([50eeb24](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/50eeb24ef0a138f7aeca0476b9e41fb4461147f7))
+
 ## [2.0.0](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/hunspell@1.0.4...hunspell@2.0.0) (2026-10-16)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.3.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.1...vscode-cspell-dict-extensions@8.3.2) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* add search keywords to the Hunspell and Timestamp Hover extensions ([#1839](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1839)) ([50eeb24](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/50eeb24ef0a138f7aeca0476b9e41fb4461147f7))
+
 ## [8.3.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.0...vscode-cspell-dict-extensions@8.3.1) (2026-11-27)
 
 
