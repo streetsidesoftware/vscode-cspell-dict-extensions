@@ -60,18 +60,19 @@ released. Don't merge it. The next `feat:` or `fix:` merge corrects it.
 
 ## Publishing
 
-Merging the release PR pushes a `vscode-cspell-dict-extensions@<version>` tag, which starts the " 📢 Publish" workflow.
-It publishes every released extension to the VS Code Marketplace and Open VSX, with each extension's pre-release
-setting. The stores skip the versions they already have.
+Merging the release PR pushes a tag for each released extension, such as `code-spell-checker-thai@1.0.0`. Each tag
+starts its own run of the " 📢 Publish" workflow. The run publishes only that extension to the VS Code Marketplace and
+Open VSX, with the extension's pre-release setting.
 
-If an extension fails to publish, the others continue. Fix the cause, then run the " 📢 Publish" workflow from the
-Actions tab:
+To publish by hand, run the " 📢 Publish" workflow on `main` from the Actions tab. Choose one extension, or `all` for
+every released extension. Each one is published from the tag of its current version, so newer changes on `main` aren't
+included. The stores skip the versions they already have. An extension can't be published before its first release.
 
-- **Branch or tag:** choose the release's `vscode-cspell-dict-extensions@<version>` tag, which has exactly the released
-  files. `main` can have newer changes, which would be published under the old version number. Choose `main` only if the
-  fix changed the workflow or its tools, because the tag still has the old ones.
-- **Extension:** choose one extension, or `all` to publish whatever is still missing. `all` leaves out a new extension
-  until its first release. Don't choose one by name before then, because that publishes its `0.0.1`.
+If an extension fails to publish, the others continue. What to do depends on the cause:
+
+- **A store or its access:** fix it, then publish the extension by hand.
+- **The extension, or the tools in this repository:** merge a `fix:` that changes the extension, then release it. The
+  tag keeps the old files and tools, so publishing the same version again fails again.
 
 ## Store access
 
