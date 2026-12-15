@@ -77,9 +77,26 @@ If an extension fails to publish, the others continue. What to do depends on the
 
 ## Store access
 
+Both stores trust the workflow file `publish.yml`. Don't rename it or call it from another workflow.
+
 - **VS Code Marketplace:** the workflow publishes through
   [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace),
   with no stored token. The `streetsidesoftware` publisher has a Trusted Publishing policy for this repository that
-  names `publish.yml`. Don't rename that file or call it from another workflow.
-- **Open VSX:** the `OVSX_TOKEN` secret is an [Open VSX access token](https://open-vsx.org/user-settings/tokens) for the
-  `streetsidesoftware` namespace. When it expires, create a new one and update the secret.
+  names `publish.yml`.
+- **Open VSX:** the workflow also uses
+  [Trusted Publishing](https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing). Here, each extension has its
+  own registration. If Trusted Publishing fails, the run shows a warning and publishes with the `OVSX_TOKEN` secret
+  instead. When that [access token](https://open-vsx.org/user-settings/tokens) expires, create a new one and update the
+  secret.
+
+### Register a new extension on Open VSX
+
+Open VSX can't register an extension before its first release, so that release is published with the token. After it, an
+owner of the `streetsidesoftware` namespace registers the extension on the
+[Trusted Publishers](https://open-vsx.org/user-settings/trusted-publishers) page:
+
+- **Publisher:** GitHub
+- **Organization:** `streetsidesoftware`
+- **Repository:** `vscode-cspell-dict-extensions`
+- **Workflow:** `publish.yml`
+- **Environment:** leave it empty
