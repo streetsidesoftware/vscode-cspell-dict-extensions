@@ -185,4 +185,4 @@ jobs:
         if: ${{ env.PUB_FAIL_VSCE || env.PUB_FAIL_OVSX }}
         run: exit 1
 
-# cspell:ignore vsix OVSX startswith
+# cspell:ignore startswith
