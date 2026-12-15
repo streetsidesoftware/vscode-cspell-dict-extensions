@@ -1,5 +1,0 @@
-{
-    "version": "0.2",
-    "words": ["javax", "stringable", "stringables"],
-    "ignoreWords": ["Buider", "fireandforget", "relatedids", "specialtypes", "useragent"]
-}

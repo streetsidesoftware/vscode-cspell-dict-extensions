@@ -22,7 +22,6 @@
         "**/templates/samples/**",
         "CHANGELOG.md",
         "extensions/*/samples/**",
-        "extensions/avro/syntaxes/**",
         "node_modules",
         "package-lock.json",
         "extension-tools/templates/create/**",

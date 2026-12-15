@@ -1,7 +1,5 @@
 Affero
 appname
-avdl
-avpr
 Bokmål
 deduplicated
 Dependabot
