@@ -1,5 +1,5 @@
 {
-    ".": "8.3.4",
+    ".": "8.3.5",
     "extensions/arabic": "1.0.3",
     "extensions/basque": "2.0.3",
     "extensions/bulgarian": "1.0.4",
@@ -57,7 +57,7 @@
     "extensions/belarusian": "2.0.3",
     "extensions/azerbaijani": "2.0.4",
     "extension-runtime": "1.0.1",
-    "extensions/bengali": "1.0.1",
+    "extensions/bengali": "1.0.2",
     "extensions/norwegian-nynorsk": "1.0.2",
     "extensions/scottish-gaelic": "1.0.2",
     "extensions/thai": "1.0.2"

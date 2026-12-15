@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.3.5](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.4...vscode-cspell-dict-extensions@8.3.5) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Bengali extension an icon that represents its language ([#1847](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1847)) ([263f975](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/263f9750fe93543f1a2106915361d5bccfbe866e))
+
 ## [8.3.4](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.3...vscode-cspell-dict-extensions@8.3.4) (2026-12-15)
 
 
