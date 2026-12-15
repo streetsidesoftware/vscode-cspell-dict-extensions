@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-uk-ua": "^4.0.7"
+    "@cspell/dict-uk-ua": "^4.0.8"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"
