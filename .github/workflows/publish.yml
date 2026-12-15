@@ -84,10 +84,9 @@ on:
 permissions:
   contents: read
 
-# Queue runs for the same choice. GitHub keeps only one waiting run per group, so runs for different extensions must not
-# share one.
+# Queue runs instead of running two publishes at once.
 concurrency:
-  group: ${{ github.workflow }}-${{ inputs.extension || 'all' }}
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 # Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
