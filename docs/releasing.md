@@ -32,7 +32,7 @@ Disabling it is a `fix:` commit, so the next release is a stable version above t
 
 ## Releasing a runtime change
 
-Every synced extension bundles the runtime into its `extension.js`, which is committed. `hunspell-syntax` and
+Every synced extension bundles the runtime into its `extension.js`, which is committed. `avro`, `hunspell-syntax` and
 `timestamp-hover` don't use it. On every pull request, the `autofix.ci` workflow rebuilds each `extension.js` and pushes
 any change to the pull request. So a runtime change that alters what an extension ships changes that extension's files
 in the same commit. A `fix:` or `feat:` commit then releases each of those extensions with that commit's bump and

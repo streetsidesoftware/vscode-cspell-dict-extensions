@@ -1,0 +1,60 @@
+name: " 🪶 Sync Avro Grammar"
+
+# Copy the Avro extension's grammar from its own repository, and open a pull request with any change.
+# Its `fix:` title releases the Avro extension.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Monday at 6 UTC
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+# Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
+env:
+  NPM_CONFIG_AUDIT: false
+
+jobs:
+  sync-avro-grammar:
+    if: github.repository_owner == 'streetsidesoftware'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+
+      - run: npm ci
+
+      - name: Copy the grammar
+        working-directory: extensions/avro
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:grammar
+
+      # Uses the automation app, so that the pull request's own workflows run.
+      - name: Create PR
+        uses: streetsidesoftware/actions/.github/actions/pr@v1
+        with:
+          commit-message: "fix: update the Avro syntax highlighting"
+          branch: sync-avro-grammar
+          base: main
+          title: "fix: update the Avro syntax highlighting"
+          body: |
+            ## Summary
+
+            Updates the syntax highlighting of Avro IDL files to the latest version of [Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage).
+          app_id: ${{ secrets.AUTOMATION_APP_ID }}
+          app_private_key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}

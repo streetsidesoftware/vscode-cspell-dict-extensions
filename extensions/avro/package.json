@@ -1,0 +1,103 @@
+{
+  "name": "avro",
+  "displayName": "avro-idl",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Avro IDL Syntax Highlighting",
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "avro",
+    "avro idl",
+    "avdl",
+    "avsc",
+    "avpr",
+    "schema",
+    "syntax highlighting"
+  ],
+  "bugs": {
+    "url": "https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/streetsidesoftware/vscode-cspell-dict-extensions",
+    "directory": "extensions/avro"
+  },
+  "license": "MIT",
+  "qna": "marketplace",
+  "author": "Street Side Software <support@streetsidesoftware.nl>",
+  "contributors": [],
+  "publisher": "streetsidesoftware",
+  "files": [
+    "LICENSE",
+    "CHANGELOG.md",
+    "images/avro-logo.png",
+    "language-configuration.json",
+    "snippets.json",
+    "syntaxes/avro.tmLanguage.json"
+  ],
+  "scripts": {
+    "build": "echo build",
+    "clean": "echo clean",
+    "clean-build": "echo clean-build",
+    "pack-extension": "vsce package",
+    "publish-extension": "vsce publish",
+    "sync:grammar": "copy-github-files Jason3S/avro.tmLanguage avro.tmLanguage.json --output syntaxes",
+    "test": "npm run test:cspell && npm run test:vscode",
+    "test:cspell": "cspell -c cspell.json samples",
+    "test:vscode": "echo OK - no code here.",
+    "vscode:prepublish": "echo prepublish",
+    "watch": "echo watch"
+  },
+  "contributes": {
+    "grammars": [
+      {
+        "language": "avro",
+        "scopeName": "source.avro",
+        "path": "./syntaxes/avro.tmLanguage.json"
+      }
+    ],
+    "languages": [
+      {
+        "id": "avro",
+        "aliases": [
+          "Avro",
+          "avro"
+        ],
+        "extensions": [
+          ".avdl"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "jsonc",
+        "extensions": [
+          ".avpr",
+          ".avsc"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "avro",
+        "path": "./snippets.json"
+      }
+    ]
+  },
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "icon": "images/avro-logo.png",
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "vsce": {
+    "baseContentUrl": "https://raw.githubusercontent.com/streetsidesoftware/vscode-cspell-dict-extensions/refs/heads/main/extensions/avro/",
+    "baseImagesUrl": "https://raw.githubusercontent.com/streetsidesoftware/vscode-cspell-dict-extensions/refs/heads/main/extensions/avro/"
+  }
+}
