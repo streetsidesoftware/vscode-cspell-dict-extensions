@@ -18,10 +18,10 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 ## A new extension
 
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
-`ci: Update README / Extensions List` PR. It adds the extension to the README lists and to `release-please-config.json`.
-It also adds the extension to the Manual Publish and Set Prerelease workflows. That PR releases nothing. Once it merges,
-release-please includes the extension in its next release PR, with the extension's first `feat:` commit. Merging that
-release PR publishes the first release.
+`ci: Update README, Extension Lists and Config Schema` PR. It adds the extension to the README lists and to
+`release-please-config.json`. It also adds the extension to the Publish and Set Prerelease workflows. That PR releases
+nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
+`feat:` commit. Merging that release PR publishes the first release.
 
 ## Pre-release mode
 
@@ -47,19 +47,56 @@ or the templates reaches the extensions in that PR, not in the pull request that
 nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:` before merging.
 That releases every extension in its file list.
 
-## Manual publishing
+## The release PR
 
-Run the " 📢 Manual Publish" workflow from the Actions tab. Choose the ref to publish from, and one extension or `all`.
-It publishes to both the VS Code Marketplace and Open VSX, with each extension's pre-release setting.
+Two workflows run release-please after every merge to `main`:
 
-## Tokens
+- **`release-please PR`:** keeps the release PR up to date. It never creates a release, so you can run it again at any
+  time to rebuild the PR.
+- **`release-please`:** creates the releases and tags once the release PR is merged.
 
-The publish workflows use two repository secrets:
+Both start at the same time. So right after a release, a new release PR can open that repeats the extensions just
+released. Don't merge it. The next `feat:` or `fix:` merge corrects it.
 
-- **`VSCE_TOKEN`:** an Azure DevOps personal access token for the VS Code Marketplace, with the **Marketplace (Manage)**
-  scope. Create it in the [Street Side Software organization on Azure](https://dev.azure.com/streetsidesoftware/). See
-  [Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token).
-- **`OVSX_TOKEN`:** an [Open VSX access token](https://open-vsx.org/user-settings/tokens) for the `streetsidesoftware`
-  namespace.
+## Publishing
 
-When a token expires, create a new one and update the secret in the repository's settings.
+Merging the release PR pushes a tag for each released extension, such as `code-spell-checker-thai@1.0.0`. Each tag
+starts its own run of the " 📢 Publish" workflow. The run publishes only that extension to the VS Code Marketplace and
+Open VSX, with the extension's pre-release setting.
+
+To publish by hand, run the " 📢 Publish" workflow on `main` from the Actions tab. Choose one extension, or `all` for
+every released extension. Each one is published from the tag of its current version, so newer changes on `main` aren't
+included. The stores skip the versions they already have. An extension can't be published before its first release.
+
+If an extension fails to publish, the others continue. What to do depends on the cause:
+
+- **A store, its access, or the workflow:** fix it, then publish the extension by hand. A manual run on `main` uses the
+  fixed workflow.
+- **The extension, or the packages and scripts that build it:** merge a `fix:` that changes the extension, then release
+  it. The tag keeps the old files and tools, so the same version would fail again.
+
+## Store access
+
+Both stores trust the workflow file `publish.yml`. Don't rename it or call it from another workflow.
+
+- **VS Code Marketplace:** the workflow publishes through
+  [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace),
+  with no stored token. The `streetsidesoftware` publisher has a Trusted Publishing policy for this repository that
+  names `publish.yml`.
+- **Open VSX:** the workflow also uses
+  [Trusted Publishing](https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing). Here, each extension has its
+  own registration. If Trusted Publishing fails, the run shows a warning and publishes with the `OVSX_TOKEN` secret
+  instead. When that [access token](https://open-vsx.org/user-settings/tokens) expires, create a new one and update the
+  secret.
+
+### Register a new extension on Open VSX
+
+Open VSX can't register an extension before its first release, so that release is published with the token. After it, an
+owner of the `streetsidesoftware` namespace registers the extension on the
+[Trusted Publishers](https://open-vsx.org/user-settings/trusted-publishers) page:
+
+- **Publisher:** GitHub
+- **Organization:** `streetsidesoftware`
+- **Repository:** `vscode-cspell-dict-extensions`
+- **Workflow:** `publish.yml`
+- **Environment:** leave it empty
