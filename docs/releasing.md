@@ -70,9 +70,10 @@ included. The stores skip the versions they already have. An extension can't be 
 
 If an extension fails to publish, the others continue. What to do depends on the cause:
 
-- **A store or its access:** fix it, then publish the extension by hand.
-- **The extension, or the tools in this repository:** merge a `fix:` that changes the extension, then release it. The
-  tag keeps the old files and tools, so publishing the same version again fails again.
+- **A store, its access, or the workflow:** fix it, then publish the extension by hand. A manual run on `main` uses the
+  fixed workflow.
+- **The extension, or the packages and scripts that build it:** merge a `fix:` that changes the extension, then release
+  it. The tag keeps the old files and tools, so the same version would fail again.
 
 ## Store access
 
