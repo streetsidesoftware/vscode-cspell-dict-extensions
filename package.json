@@ -1,7 +1,7 @@
 {
   "name": "vscode-cspell-dict-extensions",
   "private": true,
-  "version": "8.3.4",
+  "version": "8.3.5",
   "scripts": {
     "test": "lerna run test",
     "setup": "lerna exec \"npm ci\"",
