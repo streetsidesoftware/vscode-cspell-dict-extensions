@@ -1,53 +1,136 @@
-# This is a basic workflow that is manually triggered
+name: " 📢 Publish"
 
-name: "[sub] Publish to Marketplace"
+# Publishes to the VS Code Marketplace and Open VSX. A release publishes every released extension. A manual run can
+# publish one extension or all of them. The stores skip the versions they already have, so after a failure, run it again
+# to publish what is still missing.
+#
+# The Marketplace's Trusted Publishing policy names this file. Don't rename it or call it from another workflow.
 
 on:
-  workflow_call:
+  workflow_dispatch:
     inputs:
-      ref:
-        type: string
-        required: true
-      paths_released:
-        type: string
-        required: true
-    secrets:
-      OVSX_TOKEN:
-        required: true
-      VSCE_TOKEN:
-        required: true
+      extension:
+        description: The extension to publish
+        type: choice
+        default: all
+        # The options are generated after a merge. Don't edit them.
+        options:
+          - all
+          - extensions/ancient-greek
+          - extensions/arabic
+          - extensions/armenian
+          - extensions/australian-english
+          - extensions/austrian-german
+          - extensions/azerbaijani
+          - extensions/basque
+          - extensions/belarusian
+          - extensions/bengali
+          - extensions/british-english
+          - extensions/british-english-ise
+          - extensions/bulgarian
+          - extensions/canadian-english
+          - extensions/catalan
+          - extensions/croatian
+          - extensions/cspell-bundled-dictionaries
+          - extensions/czech
+          - extensions/danish
+          - extensions/dutch
+          - extensions/esperanto
+          - extensions/estonian
+          - extensions/finnish
+          - extensions/french
+          - extensions/french-reforme
+          - extensions/galician
+          - extensions/german
+          - extensions/greek
+          - extensions/hebrew
+          - extensions/hungarian
+          - extensions/hunspell-syntax
+          - extensions/indonesian
+          - extensions/italian
+          - extensions/latin
+          - extensions/latvian
+          - extensions/lithuanian
+          - extensions/macedonian
+          - extensions/medical-terms
+          - extensions/mongolian
+          - extensions/norwegian-bokmal
+          - extensions/norwegian-nynorsk
+          - extensions/persian
+          - extensions/polish
+          - extensions/portuguese
+          - extensions/portuguese-brazilian
+          - extensions/romanian
+          - extensions/russian
+          - extensions/scientific-terms
+          - extensions/scottish-gaelic
+          - extensions/serbian
+          - extensions/slovak
+          - extensions/slovenian
+          - extensions/spanish
+          - extensions/swedish
+          - extensions/swiss-german
+          - extensions/thai
+          - extensions/timestamp-hover
+          - extensions/turkish
+          - extensions/ukrainian
+          - extensions/vietnamese
+          - extensions/win32
+  push:
+    tags:
+      # Release Please tags the root package on every release.
+      - "vscode-cspell-dict-extensions@*"
+
+permissions:
+  contents: read
+
+# Queue runs instead of running two publishes at once.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 # Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
 env:
   NPM_CONFIG_AUDIT: false
 
 jobs:
-  filter_dirs:
+  list_extensions:
+    if: github.repository_owner == 'streetsidesoftware'
     runs-on: ubuntu-latest
     outputs:
-      paths_released: ${{ env.EXTENSION_LIST }}
+      extensions: ${{ steps.list.outputs.extensions }}
     steps:
-      - name: filter
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # `all` is every extension in the manifest. A new extension isn't in it until its first release.
+      - name: List Extensions
+        id: list
         env:
-          paths_released: ${{ inputs.paths_released }}
-        run: >
-          echo EXTENSION_LIST=$(
-            echo $paths_released | jq 'map(select(startswith("extensions")))'
-          ) >> $GITHUB_ENV
+          EXTENSION: ${{ inputs.extension || 'all' }}
+        run: |
+          if [ "$EXTENSION" = all ]; then
+            extensions=$(jq -c 'keys | map(select(startswith("extensions/")))' .release-please-manifest.json)
+          else
+            extensions="[\"$EXTENSION\"]"
+          fi
+          echo "extensions=$extensions" >> $GITHUB_OUTPUT
 
   publish:
     runs-on: ubuntu-latest
     needs:
-      - filter_dirs
-    if: ${{ needs.filter_dirs.outputs.paths_released != '[]' }}
+      - list_extensions
+    permissions:
+      contents: read
+      id-token: write # Trusted Publishing to the VS Code Marketplace
     strategy:
+      # One extension's failure must not cancel the others.
+      fail-fast: false
       matrix:
-        extension_dir: ${{ fromJSON(needs.filter_dirs.outputs.paths_released) }}
+        extension_dir: ${{ fromJSON(needs.list_extensions.outputs.extensions) }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.ref }}
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
@@ -75,7 +158,7 @@ jobs:
       - name: Publish VSCE
         run: |
           cd $EXTENSION_DIR
-          npx vsce publish --skip-duplicate -p ${{ secrets.VSCE_TOKEN }} --packagePath extension.vsix || echo "PUB_FAIL_VSCE=true" >> $GITHUB_ENV
+          npx vsce publish --oidc --skip-duplicate --packagePath extension.vsix || echo "PUB_FAIL_VSCE=true" >> $GITHUB_ENV
 
       - name: Check Publish Result VSCE
         if: ${{ env.PUB_FAIL_VSCE }}
@@ -101,4 +184,5 @@ jobs:
       - name: Check Build
         if: ${{ env.PUB_FAIL_VSCE || env.PUB_FAIL_OVSX }}
         run: exit 1
-# cspell:ignore vsix xargs OVSX startswith
+
+# cspell:ignore startswith

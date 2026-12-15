@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Update the extension choice lists in `.github/workflows/manual-publish.yml` and `set-prerelease.yml`.
+ * Update the extension choice lists in `.github/workflows/publish.yml` and `set-prerelease.yml`.
  */
 
 import fs from 'node:fs/promises';
@@ -21,8 +21,8 @@ const intl = new Intl.Collator('en');
 async function main(): Promise<void> {
     const repoPaths = (await listExtensionRepoPaths()).sort(intl.compare);
 
-    // Manual Publish takes the repo path, e.g. `extensions/swedish`.
-    await updateExtensionOptions('manual-publish.yml', ['none', 'all', ...repoPaths]);
+    // Publish takes the repo path, e.g. `extensions/swedish`.
+    await updateExtensionOptions('publish.yml', ['all', ...repoPaths]);
 
     // Set Prerelease takes the name, e.g. `swedish`.
     await updateExtensionOptions(
