@@ -1,53 +1,60 @@
-# This is a basic workflow that is manually triggered
+name: " 📢 Publish"
 
-name: "[sub] Publish to Marketplace"
+# Publishes every released extension to the VS Code Marketplace and Open VSX. The stores skip the versions they already
+# have, so after a failure, run it again to publish what is still missing.
+#
+# Every publish must start from this file, not from a workflow that calls it: Trusted Publishing checks the name of the
+# workflow that started the run.
 
 on:
-  workflow_call:
-    inputs:
-      ref:
-        type: string
-        required: true
-      paths_released:
-        type: string
-        required: true
-    secrets:
-      OVSX_TOKEN:
-        required: true
-      VSCE_TOKEN:
-        required: true
+  workflow_dispatch:
+  push:
+    tags:
+      # Release Please tags the root package on every release.
+      - "vscode-cspell-dict-extensions@*"
+
+permissions:
+  contents: read
+
+# Queue runs instead of running two publishes at once.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 # Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
 env:
   NPM_CONFIG_AUDIT: false
 
 jobs:
-  filter_dirs:
+  list_extensions:
+    if: github.repository_owner == 'streetsidesoftware'
     runs-on: ubuntu-latest
     outputs:
-      paths_released: ${{ env.EXTENSION_LIST }}
+      extensions: ${{ steps.list.outputs.extensions }}
     steps:
-      - name: filter
-        env:
-          paths_released: ${{ inputs.paths_released }}
-        run: >
-          echo EXTENSION_LIST=$(
-            echo $paths_released | jq 'map(select(startswith("extensions")))'
-          ) >> $GITHUB_ENV
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The manifest has an extension once it is released. A new extension that waits for its first release isn't in it.
+      - name: List Released Extensions
+        id: list
+        run: echo "extensions=$(jq -c 'keys | map(select(startswith("extensions/")))' .release-please-manifest.json)" >> $GITHUB_OUTPUT
 
   publish:
     runs-on: ubuntu-latest
     needs:
-      - filter_dirs
-    if: ${{ needs.filter_dirs.outputs.paths_released != '[]' }}
+      - list_extensions
+    permissions:
+      contents: read
+      id-token: write # Trusted Publishing to the VS Code Marketplace
     strategy:
+      # One extension's failure must not cancel the others.
+      fail-fast: false
       matrix:
-        extension_dir: ${{ fromJSON(needs.filter_dirs.outputs.paths_released) }}
+        extension_dir: ${{ fromJSON(needs.list_extensions.outputs.extensions) }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.ref }}
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
@@ -75,7 +82,7 @@ jobs:
       - name: Publish VSCE
         run: |
           cd $EXTENSION_DIR
-          npx vsce publish --skip-duplicate -p ${{ secrets.VSCE_TOKEN }} --packagePath extension.vsix || echo "PUB_FAIL_VSCE=true" >> $GITHUB_ENV
+          npx vsce publish --oidc --skip-duplicate --packagePath extension.vsix || echo "PUB_FAIL_VSCE=true" >> $GITHUB_ENV
 
       - name: Check Publish Result VSCE
         if: ${{ env.PUB_FAIL_VSCE }}
@@ -101,4 +108,4 @@ jobs:
       - name: Check Build
         if: ${{ env.PUB_FAIL_VSCE || env.PUB_FAIL_OVSX }}
         run: exit 1
-# cspell:ignore vsix xargs OVSX startswith
+# cspell:ignore vsix OVSX startswith

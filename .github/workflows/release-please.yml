@@ -19,9 +19,17 @@ jobs:
       release_please_info: ${{ toJSON(steps.release.outputs) }}
       paths_released: ${{ steps.release.outputs.paths_released }}
     steps:
+      # An App token, so the tags Release Please pushes start the Publish workflow.
+      - id: generate-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
+
       - uses: googleapis/release-please-action@v5
         id: release
         with:
+          token: ${{ steps.generate-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
@@ -47,15 +55,3 @@ jobs:
       - name: No Release
         if: ${{ !needs.release-please.outputs.release_created }}
         run: echo Not Released
-
-  publish:
-    needs:
-      - release-please
-    uses: ./.github/workflows/publish.yml
-    with:
-      ref: main
-      paths_released: ${{ needs.release-please.outputs.paths_released }}
-    secrets:
-      VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
-      OVSX_TOKEN: ${{ secrets.OVSX_TOKEN }}
-    if: ${{ needs.release-please.outputs.release_created }}

@@ -19,9 +19,9 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
 `ci: Update README / Extensions List` PR. It adds the extension to the README lists and to `release-please-config.json`.
-It also adds the extension to the Manual Publish and Set Prerelease workflows. That PR releases nothing. Once it merges,
-release-please includes the extension in its next release PR, with the extension's first `feat:` commit. Merging that
-release PR publishes the first release.
+It also adds the extension to the Set Prerelease workflow. That PR releases nothing. Once it merges, release-please
+includes the extension in its next release PR, with the extension's first `feat:` commit. Merging that release PR
+publishes the first release.
 
 ## Pre-release mode
 
@@ -47,19 +47,21 @@ or the templates reaches the extensions in that PR, not in the pull request that
 nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:` before merging.
 That releases every extension in its file list.
 
-## Manual publishing
+## Publishing
 
-Run the " 📢 Manual Publish" workflow from the Actions tab. Choose the ref to publish from, and one extension or `all`.
-It publishes to both the VS Code Marketplace and Open VSX, with each extension's pre-release setting.
+Merging the release PR pushes a `vscode-cspell-dict-extensions@<version>` tag, which starts the " 📢 Publish" workflow.
+It tries to publish every released extension to the VS Code Marketplace and Open VSX, with each extension's pre-release
+setting. The stores skip the versions they already have. A new extension isn't included until its first release.
 
-## Tokens
+If an extension fails to publish, the others continue. Fix the cause, then run the " 📢 Publish" workflow on `main` from
+the Actions tab. It publishes whatever is still missing.
 
-The publish workflows use two repository secrets:
+## Store access
 
-- **`VSCE_TOKEN`:** an Azure DevOps personal access token for the VS Code Marketplace, with the **Marketplace (Manage)**
-  scope. Create it in the [Street Side Software organization on Azure](https://dev.azure.com/streetsidesoftware/). See
-  [Publishing Extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token).
-- **`OVSX_TOKEN`:** an [Open VSX access token](https://open-vsx.org/user-settings/tokens) for the `streetsidesoftware`
-  namespace.
-
-When a token expires, create a new one and update the secret in the repository's settings.
+- **VS Code Marketplace:** the workflow publishes through
+  [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing),
+  with no stored token. The `streetsidesoftware` publisher has a Trusted Publishing policy for this repository that
+  names `publish.yml`. Publishing only works in runs that start from that file, so don't rename it or call it from
+  another workflow.
+- **Open VSX:** the `OVSX_TOKEN` secret is an [Open VSX access token](https://open-vsx.org/user-settings/tokens) for the
+  `streetsidesoftware` namespace. When it expires, create a new one and update the secret.
