@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.3.6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.5...vscode-cspell-dict-extensions@8.3.6) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Hunspell extension an icon that shows what it does ([#1850](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1850)) ([4f39edf](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/4f39edffa42938ea6ec0baa8307aa60a413c544c))
+
 ## [8.3.5](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.4...vscode-cspell-dict-extensions@8.3.5) (2026-12-15)
 
 
