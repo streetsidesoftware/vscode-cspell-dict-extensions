@@ -122,11 +122,13 @@ workflow rebuilds it and pushes any change. Don't edit it.
 
 ## Files copied from other repositories
 
-An extension can hold a copy of a file that another repository maintains. Change the file there, not here. The grammar
-in `extensions/avro/syntaxes/`, for example, comes from
+An extension made by hand can hold a copy of a file that another repository maintains. Change the file there, not here.
+The grammar in `extensions/avro/syntaxes/`, for example, comes from
 [Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage).
 
 Such an extension has a `sync:files` script in its `package.json`, which copies its files with
 [copy-github-files](https://www.npmjs.com/package/@streetsidesoftware/copy-github-files). Each week, the " 🔗 Sync
 Shared Files" workflow runs `npm run sync:files` at the root, which runs the script of every extension that has one. It
 opens a pull request when a file changed.
+
+A synced extension can't have this script, because the sync writes its `scripts`.

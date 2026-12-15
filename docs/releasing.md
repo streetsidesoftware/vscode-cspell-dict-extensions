@@ -51,6 +51,12 @@ or the templates reaches the extensions in that PR, not in the pull request that
 nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:` before merging.
 That releases every extension in its file list.
 
+## Releasing a change to copied files
+
+Each week, the " 🔗 Sync Shared Files" workflow opens a `chore: sync shared files` PR when a
+[file copied from another repository](extension-anatomy.md#files-copied-from-other-repositories) changed. Its `chore:`
+title releases nothing. To release the extensions it changes, retitle it `fix:` before merging.
+
 ## The release PR
 
 Two workflows run release-please after every merge to `main`:
