@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.4](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-norwegian-bokmal@1.0.3...code-spell-checker-norwegian-bokmal@1.0.4) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* Workflow Bot -- Update Dictionaries ([#1833](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1833)) ([b71bf05](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/b71bf052802de047fbed18405c1c40a7d659157b))
+
 ## [1.0.3](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-norwegian-bokmal@1.0.2...code-spell-checker-norwegian-bokmal@1.0.3) (2026-12-15)
 
 

@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-bengali",
   "displayName": "Bengali - Code Spell Checker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Adds Bengali (বাংলা) spell checking to Code Spell Checker.",
   "categories": [

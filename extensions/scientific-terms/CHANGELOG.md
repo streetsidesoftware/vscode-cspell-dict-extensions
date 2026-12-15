@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-scientific-terms@1.1.1...code-spell-checker-scientific-terms@1.1.2) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* Workflow Bot -- Update Dictionaries ([#1833](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1833)) ([b71bf05](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/b71bf052802de047fbed18405c1c40a7d659157b))
+
 ## [1.1.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-scientific-terms@1.1.0...code-spell-checker-scientific-terms@1.1.1) (2026-11-08)
 
 
