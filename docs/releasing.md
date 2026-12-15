@@ -23,6 +23,12 @@ After a new extension's pull request merges, the " 🔗 Update Extension Lists" 
 nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
 `feat:` commit. Merging that release PR publishes the first release.
 
+Before you merge that release PR, give the extension an icon of its own. The generator adds the icon that most of the
+extensions share, and the VS Code Marketplace has rejected new extensions with it as too similar to an existing icon.
+Replace `extensions/<name>/images/SpellCheck.png` in a `fix:` pull request, and keep the file name. For examples, see
+the [Bengali](../extensions/bengali/images/SpellCheck.png) and
+[Medical Terms](../extensions/medical-terms/images/SpellCheck.png) icons.
+
 ## Pre-release mode
 
 While an extension's `package.json` has `"vsce": { "preRelease": true }`, every release of it is published as a

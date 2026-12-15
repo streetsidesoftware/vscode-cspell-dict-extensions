@@ -100,23 +100,7 @@ Follow these steps in order:
    README. Add anything users should know, such as where the words come from. Don't edit the sections between the
    `<!--- @@inject … --->` comments. They're filled in for you.
 
-4. **Give it an icon of its own.** The generator adds the icon that most of the extensions share. The VS Code
-   Marketplace has rejected new extensions with that icon, because it's too similar to an existing one. Replace
-   `images/SpellCheck.png` in the extension's folder, and keep the file name.
-
-   - **Format:** a PNG file of 960 x 960 pixels, with a transparent background.
-   - **Design:** use the layout of the two icons linked below, not the generated one. They have the same green circle,
-     but a smaller word "Spell" and check mark, which leaves room for a white symbol between them.
-   - **Symbol for a natural language:** its short language code in a speech bubble, such as `bn` in the
-     [Bengali icon](../../extensions/bengali/images/SpellCheck.png). Avoid flags, and maps that could be politically
-     sensitive.
-   - **Symbol for a word list or a parser:** a picture of its topic, as in the
-     [Medical Terms icon](../../extensions/medical-terms/images/SpellCheck.png).
-   - **Check it at 32 x 32 pixels.** VS Code shows icons small in its list of extensions. You should still recognize the
-     symbol.
-   - **If you can't make an icon,** keep the generated one and say so in your pull request.
-
-5. **Try it in VS Code.** Open the extension's folder:
+4. **Try it in VS Code.** Open the extension's folder:
 
    ```sh
    code extensions/<name>
@@ -129,7 +113,7 @@ Follow these steps in order:
 
    ![Debug extension](../../images/debug-extension.png)
 
-6. **Check the samples.** In the new window, open each file in `samples/`. A squiggly line marks a word the dictionary
+5. **Check the samples.** In the new window, open each file in `samples/`. A squiggly line marks a word the dictionary
    doesn't know. To list them all at once, run this in a terminal, in the extension's folder:
 
    ```sh
@@ -157,7 +141,7 @@ Follow these steps in order:
    The generator also writes `samples/cspell.json`. For a natural language, it enables the language for the samples.
    Keep that setting.
 
-7. **Send your extension to the maintainers.**
+6. **Send your extension to the maintainers.**
    - Commit the new `extensions/<name>/` folder. Push it to your fork.
    - On GitHub, open a pull request from your fork. See
      [Creating a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
