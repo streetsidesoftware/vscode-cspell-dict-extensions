@@ -68,15 +68,16 @@
 - [Ukrainian](../../extensions/ukrainian#readme) - Adds Ukrainian (українська) spell checking to Code Spell Checker.
 - [Vietnamese](../../extensions/vietnamese#readme) - Adds Vietnamese (Tiếng Việt) spell checking to Code Spell Checker.
 
+### Other
+
+- [avro-idl](../../extensions/avro#readme) - Avro IDL Syntax Highlighting
+- [hunspell](../../extensions/hunspell-syntax#readme) - Hunspell Syntax Highlighting support
+- [Timestamp Hover](../../extensions/timestamp-hover#readme) - Display the date and time of a timestamp.
+
 ### Support
 
 - [CSpell Bundled Dictionaries](../../extensions/cspell-bundled-dictionaries#readme) - Adds the dictionaries bundled
   with CSpell to Code Spell Checker.
-
-### Other
-
-- [hunspell](../../extensions/hunspell-syntax#readme) - Hunspell Syntax Highlighting support
-- [Timestamp Hover](../../extensions/timestamp-hover#readme) - Display the date and time of a timestamp.
 
 ### Technical Terms
 

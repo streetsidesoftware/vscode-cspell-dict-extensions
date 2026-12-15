@@ -96,6 +96,10 @@
             "component": "code-spell-checker-austrian-german",
             "releaseType": "node"
         },
+        "extensions/avro": {
+            "component": "avro",
+            "releaseType": "node"
+        },
         "extensions/azerbaijani": {
             "component": "code-spell-checker-azerbaijani",
             "releaseType": "node"

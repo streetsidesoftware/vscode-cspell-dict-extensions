@@ -78,15 +78,16 @@ See Also:
 - [Ukrainian](extensions/ukrainian#readme) - Adds Ukrainian (українська) spell checking to Code Spell Checker.
 - [Vietnamese](extensions/vietnamese#readme) - Adds Vietnamese (Tiếng Việt) spell checking to Code Spell Checker.
 
+### Other
+
+- [avro-idl](extensions/avro#readme) - Avro IDL Syntax Highlighting
+- [hunspell](extensions/hunspell-syntax#readme) - Hunspell Syntax Highlighting support
+- [Timestamp Hover](extensions/timestamp-hover#readme) - Display the date and time of a timestamp.
+
 ### Support
 
 - [CSpell Bundled Dictionaries](extensions/cspell-bundled-dictionaries#readme) - Adds the dictionaries bundled with
   CSpell to Code Spell Checker.
-
-### Other
-
-- [hunspell](extensions/hunspell-syntax#readme) - Hunspell Syntax Highlighting support
-- [Timestamp Hover](extensions/timestamp-hover#readme) - Display the date and time of a timestamp.
 
 ### Technical Terms
 
@@ -211,17 +212,18 @@ See Also:
 - [Vietnamese](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker-vietnamese) -
   Adds Vietnamese (Tiếng Việt) spell checking to Code Spell Checker.
 
-### Support
-
-- [CSpell Bundled Dictionaries](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker-cspell-bundled-dictionaries) -
-  Adds the dictionaries bundled with CSpell to Code Spell Checker.
-
 ### Other
 
+- [avro-idl](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.avro) - Avro IDL Syntax Highlighting
 - [hunspell](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.hunspell) - Hunspell Syntax
   Highlighting support
 - [Timestamp Hover](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.timestamp-hover) - Display
   the date and time of a timestamp.
+
+### Support
+
+- [CSpell Bundled Dictionaries](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker-cspell-bundled-dictionaries) -
+  Adds the dictionaries bundled with CSpell to Code Spell Checker.
 
 ### Technical Terms
 
