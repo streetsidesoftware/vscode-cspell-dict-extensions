@@ -68,7 +68,8 @@ If an extension fails to publish, the others continue. Fix the cause, then run t
 Actions tab:
 
 - **Branch or tag:** choose the release's `vscode-cspell-dict-extensions@<version>` tag, which has exactly the released
-  files. `main` can have newer changes, which would be published under the old version number.
+  files. `main` can have newer changes, which would be published under the old version number. Choose `main` only if the
+  fix changed the workflow or its tools, because the tag still has the old ones.
 - **Extension:** choose one extension, or `all` to publish whatever is still missing. `all` leaves out a new extension
   until its first release. Don't choose one by name before then, because that publishes its `0.0.1`.
 
