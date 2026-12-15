@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.3.3](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.2...vscode-cspell-dict-extensions@8.3.3) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Norwegian Nynorsk and Bokmål extensions icons that represent their language ([#1844](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1844)) ([edc0959](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/edc0959104de352215a8a068d3b5aa3e91a3c562))
+* give the Thai, Scottish Gaelic and Mongolian extensions icons that represent their language ([#1843](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1843)) ([9ea98ce](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/9ea98ceac6bc95b6bb9f3aff4ea4056adf051acc))
+* give the Thai, Scottish Gaelic and Norwegian Nynorsk extensions their own icons ([#1841](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1841)) ([73952b6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/73952b602fd5d3117a78ae47441cc4a359e58ed3))
+
 ## [8.3.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.1...vscode-cspell-dict-extensions@8.3.2) (2026-12-15)
 
 

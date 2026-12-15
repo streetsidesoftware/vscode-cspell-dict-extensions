@@ -1,5 +1,5 @@
 {
-    ".": "8.3.2",
+    ".": "8.3.3",
     "extensions/arabic": "1.0.2",
     "extensions/basque": "2.0.2",
     "extensions/bulgarian": "1.0.3",
@@ -18,7 +18,7 @@
     "extensions/hunspell-syntax": "2.0.1",
     "extensions/italian": "2.0.2",
     "extensions/medical-terms": "4.2.1",
-    "extensions/norwegian-bokmal": "1.0.2",
+    "extensions/norwegian-bokmal": "1.0.3",
     "extensions/persian": "3.0.2",
     "extensions/polish": "3.0.2",
     "extensions/portuguese-brazilian": "3.0.2",
@@ -51,14 +51,14 @@
     "extensions/macedonian": "2.0.2",
     "extensions/timestamp-hover": "2.0.1",
     "extensions/galician": "2.0.2",
-    "extensions/mongolian": "2.0.4",
+    "extensions/mongolian": "2.0.5",
     "extensions/british-english-ise": "2.0.3",
     "extensions/armenian": "2.0.2",
     "extensions/belarusian": "2.0.2",
     "extensions/azerbaijani": "2.0.3",
     "extension-runtime": "1.0.1",
     "extensions/bengali": "1.0.0",
-    "extensions/norwegian-nynorsk": "1.0.0",
-    "extensions/scottish-gaelic": "1.0.0",
-    "extensions/thai": "1.0.0"
+    "extensions/norwegian-nynorsk": "1.0.1",
+    "extensions/scottish-gaelic": "1.0.1",
+    "extensions/thai": "1.0.1"
 }

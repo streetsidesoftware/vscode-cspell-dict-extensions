@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-norwegian-nynorsk@1.0.0...code-spell-checker-norwegian-nynorsk@1.0.1) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Norwegian Nynorsk and Bokmål extensions icons that represent their language ([#1844](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1844)) ([edc0959](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/edc0959104de352215a8a068d3b5aa3e91a3c562))
+* give the Thai, Scottish Gaelic and Norwegian Nynorsk extensions their own icons ([#1841](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1841)) ([73952b6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/73952b602fd5d3117a78ae47441cc4a359e58ed3))
+
 ## 1.0.0 (2026-11-15)
 
 
