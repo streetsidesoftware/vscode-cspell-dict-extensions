@@ -105,13 +105,15 @@ Follow these steps in order:
    `images/SpellCheck.png` in the extension's folder, and keep the file name.
 
    - **Format:** a PNG file of 960 x 960 pixels, with a transparent background.
-   - **Design:** keep the green circle, the word "Spell" and the check mark. Add a white symbol between them.
-   - **Symbol for a natural language:** its language code in a speech bubble, as in the
+   - **Design:** use the layout of the two icons linked below, not the generated one. They have the same green circle,
+     but a smaller word "Spell" and check mark, which leaves room for a white symbol between them.
+   - **Symbol for a natural language:** its short language code in a speech bubble, such as `bn` in the
      [Bengali icon](../../extensions/bengali/images/SpellCheck.png). Avoid flags, and maps that could be politically
      sensitive.
    - **Symbol for a word list or a parser:** a picture of its topic, as in the
      [Medical Terms icon](../../extensions/medical-terms/images/SpellCheck.png).
-   - **Check it at a small size.** VS Code shows the icon small in its list of extensions.
+   - **Check it at 32 x 32 pixels.** VS Code shows icons small in its list of extensions. You should still recognize the
+     symbol.
    - **If you can't make an icon,** keep the generated one and say so in your pull request.
 
 5. **Try it in VS Code.** Open the extension's folder:
