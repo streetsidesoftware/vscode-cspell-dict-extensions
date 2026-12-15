@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-vietnamese",
   "displayName": "Vietnamese - Code Spell Checker",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "description": "Adds Vietnamese (Tiếng Việt) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-vi-vn": "^3.0.7"
+    "@cspell/dict-vi-vn": "^3.0.8"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

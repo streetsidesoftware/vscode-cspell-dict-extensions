@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-slovak",
   "displayName": "Slovak - Code Spell Checker",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "description": "Adds Slovak (slovenčina) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-sk-sk": "^1.1.8"
+    "@cspell/dict-sk-sk": "^1.1.9"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

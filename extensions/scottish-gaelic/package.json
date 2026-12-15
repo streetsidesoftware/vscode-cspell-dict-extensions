@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-scottish-gaelic",
   "displayName": "Scottish Gaelic - Code Spell Checker",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "Adds Scottish Gaelic (Gàidhlig) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-gd": "^1.0.5"
+    "@cspell/dict-gd": "^1.0.6"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-russian",
   "displayName": "Russian - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds Russian (русский) spell checking to Code Spell Checker.",
   "categories": [
@@ -67,7 +67,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-ru_ru": "^2.3.4"
+    "@cspell/dict-ru_ru": "^2.3.6"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-portuguese-brazilian",
   "displayName": "Brazilian Portuguese - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds Brazilian Portuguese (português brasileiro) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-pt-br": "^2.4.4"
+    "@cspell/dict-pt-br": "^2.4.5"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

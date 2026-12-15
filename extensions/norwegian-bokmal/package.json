@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-norwegian-bokmal",
   "displayName": "Norwegian Bokmål - Code Spell Checker",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "private": true,
   "description": "Adds Norwegian Bokmål (norsk bokmål) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-nb-no": "^3.0.0"
+    "@cspell/dict-nb-no": "^3.0.1"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

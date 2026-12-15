@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-french-reforme",
   "displayName": "French Réforme 90 - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds French Réforme 90 (français) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-fr-reforme": "^2.3.2"
+    "@cspell/dict-fr-reforme": "^2.3.3"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

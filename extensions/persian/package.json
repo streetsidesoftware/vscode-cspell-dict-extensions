@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-persian",
   "displayName": "Persian - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds Persian (فارسی) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-fa-ir": "^4.0.6"
+    "@cspell/dict-fa-ir": "^4.0.7"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

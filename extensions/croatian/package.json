@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-croatian",
   "displayName": "Croatian - Code Spell Checker",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "description": "Adds Croatian (hrvatski) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-hr-hr": "^3.1.4"
+    "@cspell/dict-hr-hr": "^3.1.5"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

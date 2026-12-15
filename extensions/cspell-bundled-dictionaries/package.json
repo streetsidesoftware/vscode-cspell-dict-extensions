@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-cspell-bundled-dictionaries",
   "displayName": "CSpell Bundled Dictionaries - Code Spell Checker",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "private": true,
   "description": "Adds the dictionaries bundled with CSpell to Code Spell Checker.",
   "categories": [
@@ -57,7 +57,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-cspell-bundle": "^2.0.86"
+    "@cspell/dict-cspell-bundle": "^2.0.93"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

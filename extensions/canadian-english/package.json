@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-canadian-english",
   "displayName": "Canadian English - Code Spell Checker",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "private": true,
   "description": "Adds Canadian English spell checking to Code Spell Checker.",
   "categories": [
@@ -76,7 +76,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-en-ca": "^1.0.69"
+    "@cspell/dict-en-ca": "^1.0.72"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-polish",
   "displayName": "Polish - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds Polish (polski) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-pl_pl": "^3.0.8"
+    "@cspell/dict-pl_pl": "^3.0.9"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

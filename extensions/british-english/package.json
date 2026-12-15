@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-british-english",
   "displayName": "British English - Code Spell Checker",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "description": "Adds British English spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-en-gb": "^5.0.38"
+    "@cspell/dict-en-gb": "^5.0.41"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

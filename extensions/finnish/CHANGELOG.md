@@ -2,6 +2,13 @@
 
 All notable changes to the "code-spell-checker-finnish" extension will be documented in this file.
 
+## [2.0.3](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-finnish@2.0.2...code-spell-checker-finnish@2.0.3) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* Workflow Bot -- Update Dictionaries ([#1833](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1833)) ([b71bf05](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/b71bf052802de047fbed18405c1c40a7d659157b))
+
 ## [2.0.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-finnish@2.0.1...code-spell-checker-finnish@2.0.2) (2026-11-08)
 
 

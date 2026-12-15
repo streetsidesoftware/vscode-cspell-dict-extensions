@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-portuguese",
   "displayName": "Portuguese - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds Portuguese (português) spell checking to Code Spell Checker.",
   "categories": [
@@ -75,7 +75,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-pt-pt": "^3.0.8"
+    "@cspell/dict-pt-pt": "^3.0.9"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

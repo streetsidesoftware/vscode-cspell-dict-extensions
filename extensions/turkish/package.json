@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-turkish",
   "displayName": "Turkish - Code Spell Checker",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Adds Turkish (Türkçe) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-tr-tr": "^3.0.8"
+    "@cspell/dict-tr-tr": "^3.0.9"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

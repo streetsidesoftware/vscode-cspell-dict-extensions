@@ -1,5 +1,28 @@
 # Changelog
 
+## [8.3.4](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.3...vscode-cspell-dict-extensions@8.3.4) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* Workflow Bot -- Update Dictionaries ([#1833](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1833)) ([b71bf05](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/b71bf052802de047fbed18405c1c40a7d659157b))
+
+## [8.3.3](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.2...vscode-cspell-dict-extensions@8.3.3) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Norwegian Nynorsk and Bokmål extensions icons that represent their language ([#1844](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1844)) ([edc0959](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/edc0959104de352215a8a068d3b5aa3e91a3c562))
+* give the Thai, Scottish Gaelic and Mongolian extensions icons that represent their language ([#1843](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1843)) ([9ea98ce](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/9ea98ceac6bc95b6bb9f3aff4ea4056adf051acc))
+* give the Thai, Scottish Gaelic and Norwegian Nynorsk extensions their own icons ([#1841](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1841)) ([73952b6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/73952b602fd5d3117a78ae47441cc4a359e58ed3))
+
+## [8.3.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.1...vscode-cspell-dict-extensions@8.3.2) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* add search keywords to the Hunspell and Timestamp Hover extensions ([#1839](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1839)) ([50eeb24](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/50eeb24ef0a138f7aeca0476b9e41fb4461147f7))
+
 ## [8.3.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/vscode-cspell-dict-extensions@8.3.0...vscode-cspell-dict-extensions@8.3.1) (2026-11-27)
 
 

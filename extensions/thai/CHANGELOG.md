@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-thai@1.0.1...code-spell-checker-thai@1.0.2) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* Workflow Bot -- Update Dictionaries ([#1833](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1833)) ([b71bf05](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/b71bf052802de047fbed18405c1c40a7d659157b))
+
+## [1.0.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-thai@1.0.0...code-spell-checker-thai@1.0.1) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Thai, Scottish Gaelic and Mongolian extensions icons that represent their language ([#1843](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1843)) ([9ea98ce](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/9ea98ceac6bc95b6bb9f3aff4ea4056adf051acc))
+* give the Thai, Scottish Gaelic and Norwegian Nynorsk extensions their own icons ([#1841](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1841)) ([73952b6](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/73952b602fd5d3117a78ae47441cc4a359e58ed3))
+
 ## 1.0.0 (2026-11-15)
 
 

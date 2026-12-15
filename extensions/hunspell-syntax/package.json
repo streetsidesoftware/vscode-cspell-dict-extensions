@@ -1,11 +1,19 @@
 {
   "name": "hunspell",
   "displayName": "hunspell",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Hunspell Syntax Highlighting support",
   "categories": [
     "Programming Languages"
+  ],
+  "keywords": [
+    "hunspell",
+    "aff",
+    "dic",
+    "dictionary",
+    "spelling",
+    "syntax highlighting"
   ],
   "bugs": {
     "url": "https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues"

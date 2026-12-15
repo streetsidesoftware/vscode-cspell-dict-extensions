@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-austrian-german",
   "displayName": "Austrian German - Code Spell Checker",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "private": true,
   "description": "Adds Austrian German (Österreichisches Deutsch) spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-de-at": "^1.2.4"
+    "@cspell/dict-de-at": "^1.2.5"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

@@ -1,7 +1,7 @@
 {
   "name": "code-spell-checker-british-english-ise",
   "displayName": "British English -ise - Code Spell Checker",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "private": true,
   "description": "Adds British English -ise spell checking to Code Spell Checker.",
   "categories": [
@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-en-gb-ise": "^1.0.38"
+    "@cspell/dict-en-gb-ise": "^1.0.41"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"
