@@ -19,9 +19,9 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
 `ci: Update README / Extensions List` PR. It adds the extension to the README lists and to `release-please-config.json`.
-It also adds the extension to the Set Prerelease workflow. That PR releases nothing. Once it merges, release-please
-includes the extension in its next release PR, with the extension's first `feat:` commit. Merging that release PR
-publishes the first release.
+It also adds the extension to the Publish and Set Prerelease workflows. That PR releases nothing. Once it merges,
+release-please includes the extension in its next release PR, with the extension's first `feat:` commit. Merging that
+release PR publishes the first release.
 
 ## Pre-release mode
 
@@ -54,7 +54,7 @@ It tries to publish every released extension to the VS Code Marketplace and Open
 setting. The stores skip the versions they already have. A new extension isn't included until its first release.
 
 If an extension fails to publish, the others continue. Fix the cause, then run the " 📢 Publish" workflow on `main` from
-the Actions tab. It publishes whatever is still missing.
+the Actions tab. Choose one extension, or `all` to publish whatever is still missing.
 
 ## Store access
 

@@ -1,12 +1,81 @@
 name: " 📢 Publish"
 
-# Publishes every released extension to the VS Code Marketplace and Open VSX. The stores skip the versions they already
-# have, so after a failure, run it again to publish what is still missing.
+# Publishes to the VS Code Marketplace and Open VSX. A release publishes every released extension. A manual run can publish
+# one extension or all of them. The stores skip the versions they already have, so after a failure, run it again to
+# publish what is still missing.
 #
 # The Marketplace's Trusted Publishing policy names this file. Don't rename it or call it from another workflow.
 
 on:
   workflow_dispatch:
+    inputs:
+      extension:
+        description: The extension to publish
+        type: choice
+        default: all
+        # The options are generated after a merge. Don't edit them.
+        options:
+          - all
+          - extensions/ancient-greek
+          - extensions/arabic
+          - extensions/armenian
+          - extensions/australian-english
+          - extensions/austrian-german
+          - extensions/azerbaijani
+          - extensions/basque
+          - extensions/belarusian
+          - extensions/bengali
+          - extensions/british-english
+          - extensions/british-english-ise
+          - extensions/bulgarian
+          - extensions/canadian-english
+          - extensions/catalan
+          - extensions/croatian
+          - extensions/cspell-bundled-dictionaries
+          - extensions/czech
+          - extensions/danish
+          - extensions/dutch
+          - extensions/esperanto
+          - extensions/estonian
+          - extensions/finnish
+          - extensions/french
+          - extensions/french-reforme
+          - extensions/galician
+          - extensions/german
+          - extensions/greek
+          - extensions/hebrew
+          - extensions/hungarian
+          - extensions/hunspell-syntax
+          - extensions/indonesian
+          - extensions/italian
+          - extensions/latin
+          - extensions/latvian
+          - extensions/lithuanian
+          - extensions/macedonian
+          - extensions/medical-terms
+          - extensions/mongolian
+          - extensions/norwegian-bokmal
+          - extensions/norwegian-nynorsk
+          - extensions/persian
+          - extensions/polish
+          - extensions/portuguese
+          - extensions/portuguese-brazilian
+          - extensions/romanian
+          - extensions/russian
+          - extensions/scientific-terms
+          - extensions/scottish-gaelic
+          - extensions/serbian
+          - extensions/slovak
+          - extensions/slovenian
+          - extensions/spanish
+          - extensions/swedish
+          - extensions/swiss-german
+          - extensions/thai
+          - extensions/timestamp-hover
+          - extensions/turkish
+          - extensions/ukrainian
+          - extensions/vietnamese
+          - extensions/win32
   push:
     tags:
       # Release Please tags the root package on every release.
@@ -15,9 +84,10 @@ on:
 permissions:
   contents: read
 
-# Queue runs instead of running two publishes at once.
+# Queue runs for the same choice. GitHub keeps only one waiting run per group, so runs for different extensions must not
+# share one.
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ inputs.extension || 'all' }}
   cancel-in-progress: false
 
 # Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
@@ -35,9 +105,17 @@ jobs:
         uses: actions/checkout@v7
 
       # The manifest has an extension once it is released. A new extension that waits for its first release isn't in it.
-      - name: List Released Extensions
+      - name: List Extensions
         id: list
-        run: echo "extensions=$(jq -c 'keys | map(select(startswith("extensions/")))' .release-please-manifest.json)" >> $GITHUB_OUTPUT
+        env:
+          EXTENSION: ${{ inputs.extension || 'all' }}
+        run: |
+          if [ "$EXTENSION" = all ]; then
+            extensions=$(jq -c 'keys | map(select(startswith("extensions/")))' .release-please-manifest.json)
+          else
+            extensions="[\"$EXTENSION\"]"
+          fi
+          echo "extensions=$extensions" >> $GITHUB_OUTPUT
 
   publish:
     runs-on: ubuntu-latest
@@ -107,4 +185,5 @@ jobs:
       - name: Check Build
         if: ${{ env.PUB_FAIL_VSCE || env.PUB_FAIL_OVSX }}
         run: exit 1
+
 # cspell:ignore vsix OVSX startswith
