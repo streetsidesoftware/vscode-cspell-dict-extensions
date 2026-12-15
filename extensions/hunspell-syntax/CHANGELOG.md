@@ -3,6 +3,13 @@ All notable changes to the "hunspell" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.0.2](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/hunspell@2.0.1...hunspell@2.0.2) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Hunspell extension an icon that shows what it does ([#1850](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1850)) ([4f39edf](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/4f39edffa42938ea6ec0baa8307aa60a413c544c))
+
 ## [2.0.1](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/hunspell@2.0.0...hunspell@2.0.1) (2026-12-15)
 
 
