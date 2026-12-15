@@ -2,6 +2,13 @@
 
 All notable changes to the "code-spell-checker-mongolian" extension will be documented in this file.
 
+## [2.0.5](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-mongolian@2.0.4...code-spell-checker-mongolian@2.0.5) (2026-12-15)
+
+
+### Updates and Bug Fixes
+
+* give the Thai, Scottish Gaelic and Mongolian extensions icons that represent their language ([#1843](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues/1843)) ([9ea98ce](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/commit/9ea98ceac6bc95b6bb9f3aff4ea4056adf051acc))
+
 ## [2.0.4](https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/compare/code-spell-checker-mongolian@2.0.3...code-spell-checker-mongolian@2.0.4) (2026-11-27)
 
 
