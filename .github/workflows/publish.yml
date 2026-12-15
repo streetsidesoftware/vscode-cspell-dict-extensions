@@ -1,8 +1,8 @@
 name: " 📢 Publish"
 
-# Publishes to the VS Code Marketplace and Open VSX. A release publishes every released extension. A manual run can
-# publish one extension or all of them. The stores skip the versions they already have, so after a failure, run it again
-# to publish what is still missing.
+# Publishes extensions to the VS Code Marketplace and Open VSX, each from its own release tag. A release tag starts a run
+# that publishes its extension. A manual run publishes one extension or all of them. The stores skip the versions they
+# already have.
 #
 # The Marketplace's Trusted Publishing policy names this file. Don't rename it or call it from another workflow.
 
@@ -78,16 +78,12 @@ on:
           - extensions/win32
   push:
     tags:
-      # Release Please tags the root package on every release.
-      - "vscode-cspell-dict-extensions@*"
+      - "code-spell-checker-*@*"
+      - "hunspell@*"
+      - "timestamp-hover@*"
 
 permissions:
   contents: read
-
-# Queue runs instead of running two publishes at once.
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
 
 # Skip the install-time audit: a hung audit request can stall an install for 5 minutes.
 env:
@@ -103,17 +99,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # `all` is every extension in the manifest. A new extension isn't in it until its first release.
+      # The manifest has the released version of each extension. An extension isn't in it until its first release.
       - name: List Extensions
         id: list
         env:
-          EXTENSION: ${{ inputs.extension || 'all' }}
+          CHOICE: ${{ inputs.extension || github.ref_name }}
         run: |
-          if [ "$EXTENSION" = all ]; then
-            extensions=$(jq -c 'keys | map(select(startswith("extensions/")))' .release-please-manifest.json)
-          else
-            extensions="[\"$EXTENSION\"]"
-          fi
+          extensions=$(jq -c --arg choice "$CHOICE" --slurpfile config release-please-config.json '
+            to_entries
+            | map(select(.key | startswith("extensions/")))
+            | map({ dir: .key, tag: "\($config[0].packages[.key].component)@\(.value)" })
+            | map(select($choice == "all" or $choice == .dir or $choice == .tag))
+          ' .release-please-manifest.json)
           echo "extensions=$extensions" >> $GITHUB_OUTPUT
 
   publish:
@@ -127,10 +124,16 @@ jobs:
       # One extension's failure must not cancel the others.
       fail-fast: false
       matrix:
-        extension_dir: ${{ fromJSON(needs.list_extensions.outputs.extensions) }}
+        extension: ${{ fromJSON(needs.list_extensions.outputs.extensions) }}
+    # Never publish the same tag twice at once.
+    concurrency:
+      group: publish-${{ matrix.extension.tag }}
+      cancel-in-progress: false
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ matrix.extension.tag }}
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
@@ -141,10 +144,10 @@ jobs:
           npm run setup
       - name: Prepare Try to Release
         env:
-          EXTENSION_DIR: ${{ matrix.extension_dir }}
+          EXTENSION_DIR: ${{ matrix.extension.dir }}
         run: |
           echo $EXTENSION_DIR
-          echo EXTENSION_DIR=${{ matrix.extension_dir }} >> $GITHUB_ENV
+          echo EXTENSION_DIR=${{ matrix.extension.dir }} >> $GITHUB_ENV
           cd $EXTENSION_DIR
           echo EXTENSION_NAME=$(jq -r .name package.json ) >> $GITHUB_ENV
 
@@ -185,4 +188,4 @@ jobs:
         if: ${{ env.PUB_FAIL_VSCE || env.PUB_FAIL_OVSX }}
         run: exit 1
 
-# cspell:ignore startswith
+# cspell:ignore startswith slurpfile
