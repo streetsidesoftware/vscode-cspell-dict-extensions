@@ -3,6 +3,7 @@
 CHANGELOG.md
 cspell.json
 extensions/*/extension.js
+extensions/avro/syntaxes/**
 extensions/*/samples/**
 extension-tools/templates/create
 lerna.json
