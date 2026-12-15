@@ -1,5 +1,7 @@
 name: release-please
 
+# Creates the releases and tags for a merged release PR. The release PR itself is maintained by release-please-pr.yml.
+
 on:
   workflow_dispatch:
   push:
@@ -8,6 +10,11 @@ on:
 
 permissions:
   contents: read
+
+# Run one at a time. Canceling a run in progress can leave a release half done.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   release-please:
@@ -33,6 +40,7 @@ jobs:
           token: ${{ steps.generate-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          skip-github-pull-request: true
 
   release-info:
     runs-on: ubuntu-latest
