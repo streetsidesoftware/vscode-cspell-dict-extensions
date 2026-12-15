@@ -3,8 +3,7 @@ name: " 📢 Publish"
 # Publishes every released extension to the VS Code Marketplace and Open VSX. The stores skip the versions they already
 # have, so after a failure, run it again to publish what is still missing.
 #
-# Every publish must start from this file, not from a workflow that calls it: Trusted Publishing checks the name of the
-# workflow that started the run.
+# The Marketplace's Trusted Publishing policy names this file. Don't rename it or call it from another workflow.
 
 on:
   workflow_dispatch:

@@ -61,7 +61,6 @@ the Actions tab. It publishes whatever is still missing.
 - **VS Code Marketplace:** the workflow publishes through
   [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing),
   with no stored token. The `streetsidesoftware` publisher has a Trusted Publishing policy for this repository that
-  names `publish.yml`. Publishing only works in runs that start from that file, so don't rename it or call it from
-  another workflow.
+  names `publish.yml`. Don't rename that file or call it from another workflow.
 - **Open VSX:** the `OVSX_TOKEN` secret is an [Open VSX access token](https://open-vsx.org/user-settings/tokens) for the
   `streetsidesoftware` namespace. When it expires, create a new one and update the secret.
