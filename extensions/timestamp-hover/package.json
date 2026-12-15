@@ -7,6 +7,14 @@
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "timestamp",
+    "unix time",
+    "epoch",
+    "date",
+    "time",
+    "hover"
+  ],
   "bugs": {
     "url": "https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues"
   },

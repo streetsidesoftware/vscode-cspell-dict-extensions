@@ -7,6 +7,14 @@
   "categories": [
     "Programming Languages"
   ],
+  "keywords": [
+    "hunspell",
+    "aff",
+    "dic",
+    "dictionary",
+    "spelling",
+    "syntax highlighting"
+  ],
   "bugs": {
     "url": "https://github.com/streetsidesoftware/vscode-cspell-dict-extensions/issues"
   },
