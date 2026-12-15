@@ -166,8 +166,8 @@ jobs:
         if: ${{ env.PUB_FAIL_VSCE }}
         run: echo "::error title=VSCE::Failed to Publish $EXTENSION_NAME to VS Code Marketplace."
 
-      # Open VSX needs a trusted publisher for each extension, which can only be registered after the extension's first
-      # release. Without one, publish with the token.
+      # If Trusted Publishing fails for any reason, publish with the token. The first release of an extension always needs
+      # the token, because Open VSX can't register a trusted publisher before it.
       - name: Publish OVSX
         env:
           OVSX_TOKEN: ${{ secrets.OVSX_TOKEN }}
