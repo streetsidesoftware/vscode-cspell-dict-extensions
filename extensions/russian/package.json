@@ -67,7 +67,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-ru_ru": "^2.3.4"
+    "@cspell/dict-ru_ru": "^2.3.6"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

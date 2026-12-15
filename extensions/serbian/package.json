@@ -90,8 +90,8 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-sr-cyrl": "^1.1.8",
-    "@cspell/dict-sr-latn": "^1.0.10"
+    "@cspell/dict-sr-cyrl": "^1.1.9",
+    "@cspell/dict-sr-latn": "^1.0.11"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

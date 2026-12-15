@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-nn-no": "^1.0.0"
+    "@cspell/dict-nn-no": "^1.0.1"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-win32": "^2.0.10"
+    "@cspell/dict-win32": "^2.0.11"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"

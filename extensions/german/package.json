@@ -74,7 +74,7 @@
     "onStartupFinished"
   ],
   "dependencies": {
-    "@cspell/dict-de-de": "^4.1.4"
+    "@cspell/dict-de-de": "^4.1.5"
   },
   "extensionDependencies": [
     "streetsidesoftware.code-spell-checker"
