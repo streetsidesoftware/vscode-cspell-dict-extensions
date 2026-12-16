@@ -1,7 +1,7 @@
-name: " 🔗 Sync Shared Files"
+name: " 🔗 Sync Remote Files"
 
 # Copy the files that come from other repositories, and open a pull request with any change.
-# A package that has such files copies them with its `sync:files` script.
+# A package that has such files copies them with its `sync:remote-files` script.
 # The pull request's `chore:` title releases nothing. To release the extensions it changes, retitle it `fix:` before
 # merging.
 
@@ -23,7 +23,7 @@ env:
   NPM_CONFIG_AUDIT: false
 
 jobs:
-  sync-shared-files:
+  sync-remote-files:
     if: github.repository_owner == 'streetsidesoftware'
     runs-on: ubuntu-latest
     steps:
@@ -43,16 +43,16 @@ jobs:
       - name: Copy the files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run sync:files
+        run: npm run sync:remote-files
 
       # Uses the automation app, so that the pull request's own workflows run.
       - name: Create PR
         uses: streetsidesoftware/actions/.github/actions/pr@v1
         with:
-          commit-message: "chore: sync shared files"
-          branch: sync-shared-files
+          commit-message: "chore: sync remote files"
+          branch: sync-remote-files
           base: main
-          title: "chore: sync shared files"
+          title: "chore: sync remote files"
           body: |
             Copies the files that come from other repositories. Edit them there, not here.
 
