@@ -43,7 +43,7 @@
     "clean-build": "echo clean-build",
     "pack-extension": "vsce package",
     "publish-extension": "vsce publish",
-    "sync:files": "copy-github-files Jason3S/hunspell.tmLanguage aff.tmLanguage.json dic.tmLanguage.json --output syntaxes",
+    "sync:remote-files": "copy-github-files Jason3S/hunspell.tmLanguage aff.tmLanguage.json dic.tmLanguage.json --output syntaxes",
     "test": "npm run test:cspell && npm run test:vscode",
     "test:cspell": "cspell -c cspell.json samples",
     "test:vscode": "echo OK - no code here.",
