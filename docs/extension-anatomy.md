@@ -137,6 +137,8 @@ Such an extension has a `sync:files` script in its `package.json`, which copies 
 Shared Files" workflow runs `npm run sync:files` at the root, which runs the script of every extension that has one. The
 workflow opens a pull request when a file changed.
 
+The files come from the other repository's latest GitHub release, or from its default branch when it has no release.
+
 Add the copied files to `.prettierignore`, so that Prettier doesn't change them.
 
 An extension with an `extension.config.json` can't have this script: the sync replaces all of its `scripts`.
