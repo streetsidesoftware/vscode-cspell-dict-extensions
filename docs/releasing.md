@@ -19,13 +19,13 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
 `ci: Update README, Extension Lists and Config Schema` PR. It adds the extension to the README lists and to
-`release-please-config.json`. It also adds the extension to the Publish and Set Prerelease workflows. That PR releases
-nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
-`feat:` commit. Merging that release PR publishes the first release.
+`release-please-config.json`. It also adds the extension to the choices for running the Publish and Set Prerelease
+workflows manually. That PR releases nothing. Once it merges, release-please includes the extension in its next release
+PR, with the extension's first `feat:` commit. Merging that release PR publishes the first release.
 
-Release tags start the Publish workflow. Its `on.push.tags` list covers every package name that starts with
-`code-spell-checker-`. For any other name, add a pattern to the list by hand in the extension's pull request, such as
-`avro@*`. Without it, the tag doesn't start a run, and the release has to be [published by hand](#publishing).
+An extension whose package name doesn't start with `code-spell-checker-` also needs a tag pattern in the Publish
+workflow. Check that its pull request adds one, as
+[Extensions made by hand](extension-anatomy.md#extensions-made-by-hand) describes.
 
 ## Pre-release mode
 
@@ -55,7 +55,8 @@ That releases every extension in its file list.
 
 Each week, the " 🔗 Sync Shared Files" workflow opens a `chore: sync shared files` PR when a
 [file copied from another repository](extension-anatomy.md#files-copied-from-other-repositories) changed. Its `chore:`
-title releases nothing. To release the extensions it changes, retitle it `fix:` before merging.
+title releases nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:`
+before merging.
 
 ## The release PR
 

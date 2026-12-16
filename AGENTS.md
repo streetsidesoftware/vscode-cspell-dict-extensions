@@ -66,8 +66,8 @@ them.
   workflow updates the extensions after the PR merges. Never edit the files the sync writes;
   [Files the sync writes](docs/extension-anatomy.md#files-the-sync-writes) lists them. `avro`, `hunspell-syntax` and
   `timestamp-hover` are maintained by hand, except the shared `package.json` fields, which the sync writes.
-- **Copied files:** a package with a `sync:files` script holds files copied from another repository, such as the grammar
-  in `extensions/avro/syntaxes/`. Never edit them here (see
+- **Copied files:** an extension with a `sync:files` script holds files copied from another repository. The script names
+  them, such as `avro.tmLanguage.json` in `extensions/avro/syntaxes/`. Never edit them here (see
   [Files copied from other repositories](docs/extension-anatomy.md#files-copied-from-other-repositories)).
 - **New extensions:** create them with the generator, never by copying an extension, by following the `new-extension`
   skill: [`.claude/skills/new-extension/SKILL.md`](.claude/skills/new-extension/SKILL.md). A new dictionary is added to
@@ -77,7 +77,7 @@ them.
   the end of the sample: `words` for real words, `ignore` for names and other non-words. Leave `samples/cspell.json` as
   the generator wrote it.
 - **Generated after merge:** never edit or regenerate the root README lists, `static/generated/`,
-  `dict-extensions.code-workspace`, `release-please-config.json` or the extension lists in `.github/workflows/`. A
+  `dict-extensions.code-workspace`, `release-please-config.json` or the `extension` options in `.github/workflows/`. A
   workflow runs `gen:readme`, `gen:release-please` and `gen:workflow` after a PR merges.
 - **Shared text:** `gen:readme` also injects the templates in `docs/templates/` into `CONTRIBUTING.md`, `docs/` and the
   extension-tools README after merge. Edit the template, never the injected text between its `@@inject` markers.

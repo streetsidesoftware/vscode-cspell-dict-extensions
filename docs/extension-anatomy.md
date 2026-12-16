@@ -120,15 +120,23 @@ workflow rebuilds it and pushes any change. Don't edit it.
 `avro`, `hunspell-syntax` and `timestamp-hover` have no `extension.config.json`. The sync gives them only the shared
 `package.json` fields.
 
+A release tag starts the Publish workflow only when it matches a pattern in `on.push.tags` in
+[`publish.yml`](../.github/workflows/publish.yml). The patterns cover names that start with `code-spell-checker-`. If
+the `name` in the extension's `package.json` doesn't, add a pattern for it in the same pull request, such as `avro@*`.
+No workflow adds it. Without it, a maintainer has to publish each release manually.
+
 ## Files copied from other repositories
 
 An extension made by hand can hold a copy of a file that another repository maintains. Change the file there, not here.
-The grammar in `extensions/avro/syntaxes/`, for example, comes from
-[Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage).
+The grammars in `extensions/avro/syntaxes/` and `extensions/hunspell-syntax/syntaxes/`, for example, come from
+[Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage) and
+[Jason3S/hunspell.tmLanguage](https://github.com/Jason3S/hunspell.tmLanguage).
 
 Such an extension has a `sync:files` script in its `package.json`, which copies its files with
 [copy-github-files](https://www.npmjs.com/package/@streetsidesoftware/copy-github-files). Each week, the " 🔗 Sync
-Shared Files" workflow runs `npm run sync:files` at the root, which runs the script of every extension that has one. It
-opens a pull request when a file changed.
+Shared Files" workflow runs `npm run sync:files` at the root, which runs the script of every extension that has one. The
+workflow opens a pull request when a file changed.
 
-A synced extension can't have this script, because the sync writes its `scripts`.
+Add the copied files to `.prettierignore`, so that Prettier doesn't change them.
+
+An extension with an `extension.config.json` can't have this script: the sync replaces all of its `scripts`.
