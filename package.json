@@ -52,7 +52,7 @@
     "@lerna-lite/cli": "^5.9.2",
     "@lerna-lite/exec": "^5.9.2",
     "@lerna-lite/run": "^5.9.2",
-    "@streetsidesoftware/copy-github-files": "^1.1.1",
+    "@streetsidesoftware/copy-github-files": "^2.0.0",
     "@streetsidesoftware/markdown-toolkit": "^2.2.2",
     "@streetsidesoftware/test-each": "^1.1.0",
     "@streetsidesoftware/unindent": "^1.0.1",
