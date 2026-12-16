@@ -27,6 +27,12 @@ An extension whose package name doesn't start with `code-spell-checker-` also ne
 workflow. Check that its pull request adds one, as
 [Extensions made by hand](extension-anatomy.md#extensions-made-by-hand) describes.
 
+Before you merge that release PR, give the extension an icon of its own. The generator adds the icon that most of the
+extensions share. The VS Code Marketplace has rejected new extensions with that icon, because it's too similar to an
+existing one. Replace `extensions/<name>/images/SpellCheck.png`, and keep the file name. For examples, see the
+[Bengali](../extensions/bengali/images/SpellCheck.png) and
+[Medical Terms](../extensions/medical-terms/images/SpellCheck.png) icons.
+
 ## Pre-release mode
 
 While an extension's `package.json` has `"vsce": { "preRelease": true }`, every release of it is published as a
