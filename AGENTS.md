@@ -63,9 +63,10 @@ them.
 - **Extensions with a config:** an extension with an `extension.config.json` is maintained centrally. Change that file
   with `npm run extension-tools -- add|remove|set …`, which checks it and updates the extension's files, rather than by
   hand. Or edit the shared files in `extension-runtime/`, `extension-tools/templates/tool-configs/` and `static/`, and
-  commit only those: a workflow updates the extensions after the PR merges. Never edit the
+  commit only those: a workflow updates the extensions after the PR merges. Never edit an extension's
   [generated files](docs/extension-anatomy.md#generated-files). An extension without an `extension.config.json` is
-  [maintained by hand](docs/extension-anatomy.md#extensions-made-by-hand).
+  maintained by hand: read [what not to edit](docs/extension-anatomy.md#extensions-maintained-by-hand) before you change
+  one.
 - **New extensions:** create them with the generator, never by copying an extension, by following the `new-extension`
   skill: [`.claude/skills/new-extension/SKILL.md`](.claude/skills/new-extension/SKILL.md). A new dictionary is added to
   cspell-dicts first.

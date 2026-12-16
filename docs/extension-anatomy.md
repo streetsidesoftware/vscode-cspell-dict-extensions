@@ -106,10 +106,10 @@ workflow rebuilds it and pushes any change. Don't edit it.
 `extension.config.json` overrides them. The README's Requirements table shows these versions, and falls back to
 [`static/engines.json`](../static/engines.json) for an engine neither one sets.
 
-## Extensions made by hand
+## Extensions maintained by hand
 
-An extension without an `extension.config.json` is maintained by hand. Only its shared `package.json` fields are
-generated.
+An extension without an `extension.config.json` is maintained by hand. Its shared `package.json` fields and the README
+sections between `@@inject` markers are still generated.
 
 Don't edit a grammar that comes from another repository. The `sync:remote-files` script in the extension's
 `package.json` names that repository. Change the grammar there: a weekly pull request updates the copy here.
