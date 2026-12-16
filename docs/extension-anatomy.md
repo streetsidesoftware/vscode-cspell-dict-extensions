@@ -132,10 +132,10 @@ The grammars in `extensions/avro/syntaxes/` and `extensions/hunspell-syntax/synt
 [Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage) and
 [Jason3S/hunspell.tmLanguage](https://github.com/Jason3S/hunspell.tmLanguage).
 
-Such an extension has a `sync:files` script in its `package.json`, which copies its files with
+Such an extension has a `sync:remote-files` script in its `package.json`, which copies its files with
 [copy-github-files](https://www.npmjs.com/package/@streetsidesoftware/copy-github-files). Each week, the " 🔗 Sync
-Shared Files" workflow runs `npm run sync:files` at the root, which runs the script of every extension that has one. The
-workflow opens a pull request when a file changed.
+Remote Files" workflow runs `npm run sync:remote-files` at the root, which runs the script of every extension that has
+one. The workflow opens a pull request when a file changed.
 
 The files come from the other repository's latest GitHub release, or from its default branch when it has no release.
 

@@ -59,7 +59,7 @@ That releases every extension in its file list.
 
 ## Releasing a change to copied files
 
-Each week, the " 🔗 Sync Shared Files" workflow opens a `chore: sync shared files` PR when a
+Each week, the " 🔗 Sync Remote Files" workflow opens a `chore: sync remote files` PR when a
 [file copied from another repository](extension-anatomy.md#files-copied-from-other-repositories) changed. Its `chore:`
 title releases nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:`
 before merging.

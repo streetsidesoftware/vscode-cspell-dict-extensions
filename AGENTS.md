@@ -66,8 +66,8 @@ them.
   workflow updates the extensions after the PR merges. Never edit the files the sync writes;
   [Files the sync writes](docs/extension-anatomy.md#files-the-sync-writes) lists them. `avro`, `hunspell-syntax` and
   `timestamp-hover` are maintained by hand, except the shared `package.json` fields, which the sync writes.
-- **Copied files:** an extension with a `sync:files` script holds files copied from another repository. The script names
-  them, such as `avro.tmLanguage.json` in `extensions/avro/syntaxes/`. Never edit them here (see
+- **Copied files:** an extension with a `sync:remote-files` script holds files copied from another repository. The
+  script names them, such as `avro.tmLanguage.json` in `extensions/avro/syntaxes/`. Never edit them here (see
   [Files copied from other repositories](docs/extension-anatomy.md#files-copied-from-other-repositories)).
 - **New extensions:** create them with the generator, never by copying an extension, by following the `new-extension`
   skill: [`.claude/skills/new-extension/SKILL.md`](.claude/skills/new-extension/SKILL.md). A new dictionary is added to
