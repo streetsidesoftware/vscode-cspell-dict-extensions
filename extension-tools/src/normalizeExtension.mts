@@ -115,7 +115,7 @@ export async function normalizeExtensionPackageJson(
 }
 
 /**
- * The files normalizing owns or derives, by their path relative to the extension.
+ * The files `normalizeExtension` copies or generates, by their path relative to the extension.
  */
 async function extensionFiles(
     extensionDir: string,

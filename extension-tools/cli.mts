@@ -22,8 +22,9 @@ const program = new Command()
 program
     .command('normalize-extensions')
     .description(
-        'Normalize the extensions: write the files that are maintained centrally. For an extension with an ' +
-            'extension.config.json, that is every derived file; for one without, the package.json fields every extension shares.',
+        'Normalize the extensions: write the files that are maintained centrally. An extension with an ' +
+            'extension.config.json gets all of them; one without gets only the package.json fields every extension ' +
+            'shares.',
     )
     .argument('[folder...]', 'folders in extensions/ (default: all of them)')
     .action(async (folders: string[]) => {

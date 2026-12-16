@@ -228,7 +228,7 @@ describe('localeCommands', () => {
 });
 
 describe('readme', () => {
-    it('has the sections normalizing fills in', () => {
+    it('has the sections that normalizeExtension fills in', () => {
         const markers = (text: string) => [...text.matchAll(/@@(inject(?:-table)?): (\S+)/g)].map((m) => m[2]);
         assert.deepEqual(markers(readme(swedish)), [
             './static/commands.json',

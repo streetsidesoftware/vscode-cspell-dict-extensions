@@ -28,8 +28,8 @@ export interface NormalizeExtensionsResult {
 }
 
 /**
- * Normalize the extensions: an extension with an `extension.config.json` gets every derived file; one without, the
- * shared `package.json` fields.
+ * Normalize the extensions: write the files that are maintained centrally. An extension with an `extension.config.json`
+ * gets all of them; one without gets only the `package.json` fields every extension shares.
  * @param folders - folders in `extensions/`. Default: all of them.
  * @param check - change nothing: report the files that would change, and the drift.
  */

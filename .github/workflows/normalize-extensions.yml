@@ -47,7 +47,8 @@ jobs:
           message: |
             Update the extensions after a change to shared files or packages. This title releases nothing. To release the extensions this changes, retitle it `fix:` before merging.
 
-      # Uses the automation app, so that the pull request's own workflows run, and format and build the normalized files.
+      # Uses the automation app, so that the pull request's own workflows run, and format and build the normalized
+      # extensions.
       - name: Create PR
         uses: streetsidesoftware/actions/.github/actions/pr@v1
         with:

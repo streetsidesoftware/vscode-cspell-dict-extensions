@@ -112,10 +112,10 @@ async function generate(
     if (answers.kind === 'wordList') {
         await setUpWordList(destDir, config);
     }
-    // The files normalizing owns or derives, and the package.json fields every extension shares.
+    // Write the files that are maintained centrally, and the package.json fields every extension shares.
     const { changes } = await normalizeExtensions([answers.name], { check: false });
     for (const { file } of changes) log(`normalize ${file}`);
-    // Record the package.json fields normalizing set, such as `engines`, in package-lock.json.
+    // Record the package.json fields normalizeExtensions set, such as `engines`, in package-lock.json.
     npm(['install', '--package-lock-only'], destDir);
     // extension.js is committed.
     npm(['run', 'build'], destDir);
