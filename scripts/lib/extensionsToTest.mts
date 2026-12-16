@@ -19,10 +19,11 @@ const untestedFolders = new Set(['.claude', '.vscode', 'docs', 'images', 'static
  *   extension.
  * - A Markdown file outside `extensions/`, or a file in `.github/` other than the test workflow, tests nothing.
  * - A file in `extension-tools/` tests nothing: the extensions don't use it, and it has its own workflow. A change to
- *   the sync reaches the extensions in the sync's own commit after merge, which tests them.
+ *   how it normalizes the extensions reaches them in the pull request of the Normalize Extensions workflow, after the
+ *   merge. That pull request tests them.
  * - The release-please config and the VS Code workspace test nothing: only release-please and VS Code read them.
  * - A file in `.claude/`, `.vscode/`, `docs/`, `images/` or `static/` tests nothing: no build or test reads these
- *   folders. A change in `static/` reaches the extensions in the sync's own commit after merge, which tests them.
+ *   folders. A change in `static/` reaches the extensions in that same workflow's pull request, which tests them.
  * - Any other file tests every extension.
  * @param changedFiles - the repo paths of the changed files.
  * @param extensionRepoPaths - the repo paths of all extensions, from `listExtensionRepoPaths`.
