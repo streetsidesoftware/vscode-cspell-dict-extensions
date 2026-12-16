@@ -1,5 +1,5 @@
 /**
- * The entry point of every synced extension.
+ * The entry point of every extension with an `extension.config.json`.
  *
  * The shared tsdown config (`extension-runtime/tsdown.extension.config.mts`) resolves `extension-config` to the extension's
  * `extension.config.json`, and `extension-custom` to its `src/custom.ts`, or to `noCustom.ts` when it has none.

@@ -50,7 +50,7 @@ export async function readExtensionPackageJson(extensionDir: string): Promise<Ex
 /**
  * Write an extension's `package.json`.
  * @param extensionDir - the extension's directory, as an absolute path or a repo path.
- * @param pkg - a new extension's starter has only some of the fields; the sync fills in the rest.
+ * @param pkg - a new extension's starter has only some of the fields; normalizing the extension fills in the rest.
  * @param options - `check` only reports whether the file would change.
  * @returns whether the file changed.
  */

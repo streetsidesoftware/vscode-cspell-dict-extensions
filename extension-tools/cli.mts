@@ -11,7 +11,7 @@ import { Command } from 'commander';
 
 import { addEditCommands } from './src/editCommands.mts';
 import { listPackages, packagesTable } from './src/listPackages.mts';
-import { syncExtensions } from './src/syncExtensions.mts';
+import { normalizeExtensions } from './src/normalizeExtensions.mts';
 import { articleMarkdown, fetchArticle } from './src/wikipedia.mts';
 
 const program = new Command()
@@ -20,31 +20,32 @@ const program = new Command()
     .showHelpAfterError(true);
 
 program
-    .command('sync')
+    .command('normalize-extensions')
     .description(
-        'Write the files the sync maintains: for an extension with an extension.config.json, every derived file; ' +
-            'for one without, the package.json fields every extension shares.',
+        'Normalize the extensions: write the files that are maintained centrally. An extension with an ' +
+            'extension.config.json gets all of them; one without gets only the package.json fields every extension ' +
+            'shares.',
     )
     .argument('[folder...]', 'folders in extensions/ (default: all of them)')
     .action(async (folders: string[]) => {
-        const { changes, count } = await syncExtensions(folders, { check: false });
+        const { changes, count } = await normalizeExtensions(folders, { check: false });
         for (const { folder, file, action } of changes) {
             const verb = { create: 'Created', update: 'Updated', remove: 'Removed' }[action];
             console.log(`${verb}: extensions/${folder}/${file}`);
         }
-        console.log(`Synced ${plural(count, 'extension')}.`);
+        console.log(`Normalized ${plural(count, 'extension')}.`);
     });
 
 program
     .command('check')
     .description(
-        'Change nothing. Report what a person has to fix: a config the sync rejects, and what the configs say that ' +
-            'the installed packages no longer back up. Files the sync would change are not reported: a workflow ' +
-            'updates them after a pull request merges. Exit with 1 if there is anything.',
+        'Change nothing. Report what a person has to fix: a config that normalize-extensions rejects, and what ' +
+            'the configs say that the installed packages no longer back up. Files that normalize-extensions would ' +
+            'change are not reported: a workflow updates them after a pull request merges. Exit with 1 if there is anything.',
     )
     .argument('[folder...]', 'folders in extensions/ (default: all of them)')
     .action(async (folders: string[]) => {
-        const { drift, count } = await syncExtensions(folders, { check: true });
+        const { drift, count } = await normalizeExtensions(folders, { check: true });
         for (const { file, message } of drift) console.log(`${file}: ${message}`);
         console.log(`Checked ${plural(count, 'extension')}.`);
         if (drift.length)

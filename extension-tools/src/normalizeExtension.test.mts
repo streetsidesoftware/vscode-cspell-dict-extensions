@@ -11,8 +11,8 @@ import { unindent as markdown } from '@streetsidesoftware/unindent';
 import { clearCachedFiles } from 'cspell-lib';
 
 import { readExtensionConfigValidator } from './config/index.mts';
-import { dictionaryStates, generateDictionariesTable, syncExtension } from './syncExtension.mts';
-import type { FileChange } from './syncExtension.mts';
+import { dictionaryStates, generateDictionariesTable, normalizeExtension } from './normalizeExtension.mts';
+import type { FileChange } from './normalizeExtension.mts';
 
 const config = {
     name: 'demo',
@@ -66,12 +66,12 @@ const readme = markdown`
 
 const options = { vscodeEngine: '^1.125.0', validate: await readExtensionConfigValidator() };
 
-describe('syncExtension', () => {
+describe('normalizeExtension', () => {
     let dir = '';
 
     beforeEach(async () => {
         // The layout of the repository: the shared README templates are in `<root>/static/`.
-        const root = await fs.mkdtemp(path.join(os.tmpdir(), 'sync-'));
+        const root = await fs.mkdtemp(path.join(os.tmpdir(), 'normalize-extension-'));
         await fs.mkdir(path.join(root, 'static'));
         await fs.writeFile(path.join(root, 'static/requirements.md'), 'cspell `{@ engines.cspell @}`\n');
         await fs.writeFile(path.join(root, 'static/engines.json'), '{ "engines": { "cspell": ">=10" } }\n');
@@ -91,13 +91,13 @@ describe('syncExtension', () => {
     it('takes the engines the dictionaries declare, unless cspell.engines sets them', async () => {
         const engines = { cspell: '>=10.4.0', 'code-spell-checker': '>=4.10.0' };
         await writeJson('node_modules/@cspell/dict-demo/cspell-ext.json', { engines });
-        await syncExtension(dir, options);
+        await normalizeExtension(dir, options);
         assert.deepEqual(await readJson('static/cspell-ext.json'), { ...config.cspell, engines });
         assert.match(await read('README.md'), /cspell `>=10\.4\.0`/);
 
         const cspell = { ...config.cspell, engines: { cspell: '>=10.5.0' } };
         await writeJson('extension.config.json', { ...config, cspell });
-        await syncExtension(dir, options);
+        await normalizeExtension(dir, options);
         assert.deepEqual((await readJson('static/cspell-ext.json')).engines, {
             cspell: '>=10.5.0',
             'code-spell-checker': '>=4.10.0',
@@ -107,7 +107,7 @@ describe('syncExtension', () => {
     it('needs the dictionaries installed', async () => {
         await fs.rm(path.join(dir, 'node_modules'), { recursive: true });
         await assert.rejects(
-            syncExtension(dir, options),
+            normalizeExtension(dir, options),
             /can't read an import\. Run `npm run setup` first\.\n.*@cspell\/dict-demo\/cspell-ext\.json/,
         );
     });
@@ -115,22 +115,22 @@ describe('syncExtension', () => {
     it('fails on an unresolved placeholder or a missing file in the README', async () => {
         const root = path.resolve(dir, '../..');
         await fs.writeFile(path.join(root, 'static/requirements.md'), 'cspell `{@ engines.missing @}`\n');
-        await assert.rejects(syncExtension(dir, options), /README\.md:\d+: .*engines\.missing/);
+        await assert.rejects(normalizeExtension(dir, options), /README\.md:\d+: .*engines\.missing/);
 
         await fs.writeFile(
             path.join(dir, 'README.md'),
             '<!--- @@inject: ./missing.md --->\n<!--- @@inject-end: ./missing.md --->\n',
         );
-        await assert.rejects(syncExtension(dir, options), /README\.md:\d+: .*missing\.md/);
+        await assert.rejects(normalizeExtension(dir, options), /README\.md:\d+: .*missing\.md/);
     });
 
     it('creates cspell.config.yaml when missing and keeps an existing one', async () => {
-        const changes = await syncExtension(dir, options);
+        const changes = await normalizeExtension(dir, options);
         assert.deepEqual(files(changes, 'create'), ['cspell.config.yaml']);
         assert.equal(await read('cspell.config.yaml'), 'import:\n  - ./static/cspell-ext.json\n');
 
         await fs.writeFile(path.join(dir, 'cspell.config.yaml'), 'words: [demo]\n');
-        assert.deepEqual(await syncExtension(dir, options), []);
+        assert.deepEqual(await normalizeExtension(dir, options), []);
         assert.equal(await read('cspell.config.yaml'), 'words: [demo]\n');
     });
 
@@ -164,7 +164,7 @@ describe('syncExtension', () => {
         const { locale: _locale, ...rest } = config;
         await writeJson('extension.config.json', { ...rest, kind: 'wordList', commands: [] });
         await fs.writeFile(path.join(dir, 'README.md'), '# Demo\n');
-        await syncExtension(dir, options);
+        await normalizeExtension(dir, options);
         assert.deepEqual(JSON.parse(await read('static/dictionaries.json')), [
             { Dictionary: '`always`', enabled: 'yes', locale: '', languageId: '', glob: '' },
             { Dictionary: '`c-only`', enabled: 'conditional', locale: '', languageId: '`c`, `cpp`', glob: '' },
@@ -228,7 +228,7 @@ describe('syncExtension', () => {
             await writeJson('node_modules/@cspell/dict-demo/cspell-ext.json', ext);
             // cspell-lib caches the files it read; this one changed.
             await clearCachedFiles();
-            await assert.rejects(syncExtension(dir, options), message);
+            await assert.rejects(normalizeExtension(dir, options), message);
         }
     });
 
@@ -250,7 +250,7 @@ describe('syncExtension', () => {
         const { locale: _locale, ...rest } = config;
         await writeJson('extension.config.json', { ...rest, kind: 'wordList', commands: [] });
         await fs.writeFile(path.join(dir, 'README.md'), '# Demo\n');
-        await syncExtension(dir, options);
+        await normalizeExtension(dir, options);
         assert.deepEqual(
             JSON.parse(await read('static/dictionaries.json')).map((row: { Dictionary: string }) => row.Dictionary),
             ['`other`', '`demo`'],
@@ -260,19 +260,19 @@ describe('syncExtension', () => {
     it('type-checks src/custom.ts while there is one, and keeps it', async () => {
         await fs.mkdir(path.join(dir, 'src'));
         await fs.writeFile(path.join(dir, 'src/custom.ts'), 'export {};\n');
-        await syncExtension(dir, options);
+        await normalizeExtension(dir, options);
         assert.equal((await readJson('package.json')).scripts['check-types'], 'tsc -p .');
         assert.match(await read('tsconfig.json'), /"include": \["src"\]/);
         assert.equal(await read('src/custom.ts'), 'export {};\n');
 
         await fs.rm(path.join(dir, 'src'), { recursive: true });
-        const changes = await syncExtension(dir, options);
+        const changes = await normalizeExtension(dir, options);
         assert.deepEqual(files(changes, 'remove'), ['tsconfig.json']);
         assert.equal((await readJson('package.json')).scripts['check-types'], undefined);
     });
 
     it('only reports with check', async () => {
-        const changes = await syncExtension(dir, { ...options, check: true });
+        const changes = await normalizeExtension(dir, { ...options, check: true });
         assert.ok(files(changes, 'update').includes('package.json'));
         assert.equal((await readJson('package.json')).name, 'old-name');
         assert.equal(await read('README.md'), readme);
@@ -285,7 +285,7 @@ describe('syncExtension', () => {
             locale: 'xx_yy',
             commands: [{ ...enable, value: 'xx-yy,xx' }, ...others],
         });
-        const changes = await syncExtension(dir, options);
+        const changes = await normalizeExtension(dir, options);
         assert.ok(files(changes, 'update').includes('extension.config.json'));
         const written = await readJson('extension.config.json');
         assert.equal(written.locale, 'xx-YY');
@@ -298,7 +298,7 @@ describe('syncExtension', () => {
 
     it('names the package after the config, not the folder', async () => {
         await writeJson('extension.config.json', { ...config, name: 'other' });
-        await syncExtension(dir, options);
+        await normalizeExtension(dir, options);
         assert.equal((await readJson('package.json')).name, 'code-spell-checker-other');
     });
 
