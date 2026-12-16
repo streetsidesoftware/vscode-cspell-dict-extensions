@@ -60,11 +60,12 @@ Don't edit these. `npm run normalize:extensions` overwrites them.
   `CHANGELOG.md`, `extension.js`, the `icon`, `static/cspell-ext.json` and `node_modules/**`. It also lists `COPYING`
   when the extension has one. vsce only takes the production dependencies from `node_modules`. vsce refuses an extension
   that also has a `.vscodeignore`, so CI's packaging step fails on one.
-- **Why `node_modules` is packaged:** it holds only the dictionaries or parsers the extension includes, and their own
-  `@cspell/*` dependencies. `static/cspell-ext.json` imports them by package name, such as
-  `@cspell/dict-th-th/cspell-ext.json`. Code Spell Checker loads them from `node_modules` when the extension runs, so
-  they can't be bundled into `extension.js`. The extension's own code is bundled there, so it needs nothing else from
-  `node_modules`.
+
+  The packaged `node_modules` holds only the dictionaries or parsers the extension includes, with their own `@cspell/*`
+  dependencies. They can't be bundled into `extension.js` like the extension's code. `static/cspell-ext.json` imports
+  them by package name, such as `@cspell/dict-th-th/cspell-ext.json`, and Code Spell Checker loads them from
+  `node_modules` when the extension runs.
+
 - **README sections** between `@@inject` markers, filled by
   [inject-markdown](https://github.com/streetsidesoftware/inject-markdown) from the shared templates in
   [`static/`](../static) and the extension's own `static/` files:
