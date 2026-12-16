@@ -1,10 +1,10 @@
 # Extension runtime
 
 The code, tool configs and data format shared by every extension in [`extensions/`](../extensions) that has an
-`extension.config.json`. An extension holds only its data and its own text; `npm run sync:extensions` writes the rest.
+`extension.config.json`. An extension holds only its data and its own text. The rest is
+[generated](../docs/extension-anatomy.md#generated-files).
 
-Which files the sync writes is in [Anatomy of an extension](../docs/extension-anatomy.md), and how a runtime change is
-released is in [Releasing](../docs/releasing.md#releasing-a-runtime-change).
+How a runtime change is released is in [Releasing](../docs/releasing.md#releasing-a-runtime-change).
 
 ## Code
 
