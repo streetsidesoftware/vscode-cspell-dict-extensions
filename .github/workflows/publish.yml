@@ -21,6 +21,7 @@ on:
           - extensions/armenian
           - extensions/australian-english
           - extensions/austrian-german
+          - extensions/avro
           - extensions/azerbaijani
           - extensions/basque
           - extensions/belarusian

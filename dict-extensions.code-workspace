@@ -22,6 +22,9 @@
             "path": "extensions/austrian-german"
         },
         {
+            "path": "extensions/avro"
+        },
+        {
             "path": "extensions/azerbaijani"
         },
         {
