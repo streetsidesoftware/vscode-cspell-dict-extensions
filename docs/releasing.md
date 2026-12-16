@@ -23,15 +23,15 @@ After a new extension's pull request merges, the " 🔗 Update Extension Lists" 
 workflows manually. That PR releases nothing. Once it merges, release-please includes the extension in its next release
 PR, with the extension's first `feat:` commit. Merging that release PR publishes the first release.
 
-An extension whose package name doesn't start with `code-spell-checker-` also needs a tag pattern in the Publish
-workflow. Check that its pull request adds one, as
-[Extensions made by hand](extension-anatomy.md#extensions-made-by-hand) describes.
-
 Before you merge that release PR, give the extension an icon of its own. The generator adds the icon that most of the
 extensions share. The VS Code Marketplace has rejected new extensions with that icon, because it's too similar to an
 existing one. Replace `extensions/<name>/images/SpellCheck.png`, and keep the file name. For examples, see the
 [Bengali](../extensions/bengali/images/SpellCheck.png) and
 [Medical Terms](../extensions/medical-terms/images/SpellCheck.png) icons.
+
+An extension whose package name doesn't start with `code-spell-checker-` also needs a tag pattern in the Publish
+workflow. Check that its pull request adds one, as
+[Extensions made by hand](extension-anatomy.md#extensions-made-by-hand) describes.
 
 ## Pre-release mode
 
