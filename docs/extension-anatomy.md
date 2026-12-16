@@ -14,8 +14,9 @@ An extension holds only its data, its README text and its samples. The rest is g
 so a change in one place reaches every extension.
 
 To change one extension, edit its `extension.config.json` with `npm run extension-tools`, which also writes that
-extension's files. Commit them. To change every extension, edit the shared files in `extension-runtime/` and `static/`,
-and commit only those. After the pull request merges, a workflow opens a pull request with the updated extensions.
+extension's files. Commit them. To change every extension, edit the shared files in `extension-runtime/`,
+`extension-tools/templates/tool-configs/` and `static/`, and commit only those. After the pull request merges, a
+workflow opens a pull request with the updated extensions.
 
 ## Files you edit
 
@@ -70,7 +71,7 @@ Don't edit these. `npm run normalize:extensions` overwrites them.
     Settings of a language extension, filled from its `locale` and `friendlyName`. English variants use
     `manual-settings.english.md` instead, which advises replacing `en`.
 
-The `package.json` fields that every extension shares are in
+The `package.json` fields that every extension shares are generated too. They're set in
 [`packageJson.mts`](../extension-tools/src/extension/packageJson.mts).
 
 The tools read the extension's cspell configuration with
@@ -80,9 +81,10 @@ does: the config's `cspell` in memory, every file it imports, and the files thos
 ## Checks
 
 `npm run check:extensions` changes nothing, and CI runs it on every pull request. It reports what a person has to fix,
-not generated files that are out of date, because a workflow updates those after the merge. It fails on an invalid
-config, and when a config says something its packages no longer back up. "Its packages" means the installed packages and
-the config's own `cspell`:
+not generated files that are out of date, because a workflow updates those after the merge. It fails when an extension's
+files can't be generated, such as from an invalid config or a dictionary setting the tools don't support. It also fails
+when a config says something its packages no longer back up. "Its packages" means the installed packages and the
+config's own `cspell`:
 
 - A command enables or disables a dictionary that none of them defines. cspell's built-in dictionaries don't count: an
   extension enables the dictionaries it brings.
@@ -109,4 +111,5 @@ workflow rebuilds it and pushes any change. Don't edit it.
 An extension without an `extension.config.json` is maintained by hand. Only its shared `package.json` fields are
 generated.
 
-Don't edit a grammar that comes from another repository. Change it there: a workflow overwrites the copy here.
+Don't edit a grammar that comes from another repository. The `sync:remote-files` script in the extension's
+`package.json` names that repository. Change the grammar there: a weekly pull request updates the copy here.

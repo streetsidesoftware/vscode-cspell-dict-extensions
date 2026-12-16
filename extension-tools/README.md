@@ -9,8 +9,8 @@ The tools that create and maintain the extensions in [`extensions/`](../extensio
   a command's options:
   - `normalize-extensions [folder…]` (`npm run normalize:extensions`): writes the
     [generated files](../docs/extension-anatomy.md#generated-files).
-  - `check [folder…]` (`npm run check:extensions`): changes nothing, and fails when a config is invalid or has drifted
-    from its packages. See [Checks](../docs/extension-anatomy.md#checks).
+  - `check [folder…]` (`npm run check:extensions`): changes nothing, and fails when an extension's files can't be
+    generated or its config has drifted from its packages. See [Checks](../docs/extension-anatomy.md#checks).
   - `packages [word…]` (`npm run list:packages`): lists the published dictionaries and parsers.
   - `fetch-sample <locale> [title]` (`npm run fetch:sample`): fetches a sample text from Wikipedia.
   - The commands below work on one extension, and run with `npm run extension-tools -- <command>`. They pick the
