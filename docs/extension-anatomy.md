@@ -122,8 +122,8 @@ workflow rebuilds it and pushes any change. Don't edit it.
 
 A release tag starts the Publish workflow only when it matches a pattern in `on.push.tags` in
 [`publish.yml`](../.github/workflows/publish.yml). The patterns cover names that start with `code-spell-checker-`. If
-the `name` in the extension's `package.json` doesn't, add a pattern for it in the same pull request, such as `avro@*`.
-No workflow adds it. Without it, a maintainer has to publish each release manually.
+the `name` in the extension's `package.json` doesn't, add a pattern for it in the pull request that adds the extension,
+such as `avro@*`. No workflow adds it. Without it, a maintainer has to publish each release manually.
 
 ## Files copied from other repositories
 
@@ -141,4 +141,5 @@ The files come from the other repository's latest GitHub release, or from its de
 
 Add the copied files to `.prettierignore`, so that Prettier doesn't change them.
 
-An extension with an `extension.config.json` can't have this script: the sync replaces all of its `scripts`.
+An extension with an `extension.config.json` can't have a `sync:remote-files` script: the sync replaces all of its
+`scripts`.

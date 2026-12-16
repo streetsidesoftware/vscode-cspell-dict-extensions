@@ -17,6 +17,10 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 
 ## A new extension
 
+Before you merge the pull request of an extension whose package name doesn't start with `code-spell-checker-`, check
+that it adds a tag pattern to the Publish workflow. See
+[Extensions made by hand](extension-anatomy.md#extensions-made-by-hand).
+
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
 `ci: Update README, Extension Lists and Config Schema` PR. It adds the extension to the README lists and to
 `release-please-config.json`. It also adds the extension to the choices for running the Publish and Set Prerelease
@@ -28,10 +32,6 @@ extensions share. The VS Code Marketplace has rejected new extensions with that 
 existing one. Replace `extensions/<name>/images/SpellCheck.png`, and keep the file name. For examples, see the
 [Bengali](../extensions/bengali/images/SpellCheck.png) and
 [Medical Terms](../extensions/medical-terms/images/SpellCheck.png) icons.
-
-An extension whose package name doesn't start with `code-spell-checker-` also needs a tag pattern in the Publish
-workflow. Check that its pull request adds one, as
-[Extensions made by hand](extension-anatomy.md#extensions-made-by-hand) describes.
 
 ## Pre-release mode
 
