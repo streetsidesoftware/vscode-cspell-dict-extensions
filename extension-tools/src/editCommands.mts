@@ -99,7 +99,7 @@ export function addEditCommands(program: Command): void {
                 ? await addSampleFiles(extension.dir, files, cwd())
                 : await addSampleArticles(extension.dir, languageLocale(config), options.title ?? []);
             for (const sample of added) console.log(`Added ${sample}`);
-            await normalizeAndLog(extension);
+            await normalizeExtensionAndLog(extension);
         });
 
     const remove = program.command('remove').description('Remove commands, samples or an unreleased extension.');
@@ -137,7 +137,7 @@ export function addEditCommands(program: Command): void {
                 ));
             await removeSample(extension.dir, config, file);
             console.log(`Removed ${file}`);
-            await normalizeAndLog(extension);
+            await normalizeExtensionAndLog(extension);
         });
     remove
         .command('extension')
@@ -190,10 +190,10 @@ async function change(
     if (drift.length) throw new Error(`Not changed:\n${drift.map((message) => `  ${message}`).join('\n')}`);
     await writeConfig(extension.dir, config);
     console.log(`Updated extensions/${extension.folder}/extension.config.json`);
-    await normalizeAndLog(extension);
+    await normalizeExtensionAndLog(extension);
 }
 
-async function normalizeAndLog(extension: Extension): Promise<void> {
+async function normalizeExtensionAndLog(extension: Extension): Promise<void> {
     const { changes } = await normalizeExtensions([extension.folder], { check: false });
     for (const { file } of changes) console.log(`Updated extensions/${extension.folder}/${file}`);
 }
