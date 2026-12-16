@@ -15,8 +15,8 @@ so a change in one place reaches every extension.
 
 To change one extension, edit its `extension.config.json` with `npm run extension-tools`, which also writes that
 extension's files. Commit them. To change every extension, edit the shared files in `extension-runtime/` and `static/`,
-and commit only those. After the pull request merges, a workflow runs the sync and opens a pull request with the updated
-extensions.
+and commit only those. After the pull request merges, a workflow normalizes the extensions and opens a pull request with
+the updated extensions.
 
 ## Files you edit
 
@@ -28,21 +28,24 @@ extensions.
 - `samples/` and `images/`.
 - `LICENSE`: the license of the extension's own code, `GPL-3.0-or-later` unless the generator's `--license` set another.
   The extension includes its dictionaries or parsers unchanged, and each keeps its own license in its package.
-- `cspell.config.yaml`. The sync creates it when it's missing, importing `./static/cspell-ext.json`, so the extension's
-  dictionaries work when you open its folder. After that, it's yours: add `words`, `language` or other settings there.
+- `cspell.config.yaml`. `npm run normalize:extensions` creates it when it's missing, importing
+  `./static/cspell-ext.json`, so the extension's dictionaries work when you open its folder. After that, it's yours: add
+  `words`, `language` or other settings there.
 - `src/custom.ts`, optional: code only this extension needs.
 - The other fields of `package.json`, such as `dependencies`.
 
 release-please writes `CHANGELOG.md` and the `version` in `package.json`. The generator creates `CHANGELOG.md` empty:
 release-please keeps any text it finds before the first version heading.
 
-## Files the sync writes
+## Normalized files
 
-Don't edit these; the sync overwrites them.
+Normalizing an extension writes the files it gets from shared templates, its config and its packages.
+`npm run normalize:extensions` does it for every extension, and `npm run extension-tools` for the one it changes. Don't
+edit these files: normalizing overwrites them.
 
 - **Tool configs:** `tsdown.config.ts`, `.vscode/*` and `.gitignore`, copied from
-  [`templates/sync/`](../extension-tools/templates/sync). Also `tsconfig.json`, but only when the extension has a
-  `src/custom.ts`; otherwise the sync removes it.
+  [`templates/tool-configs/`](../extension-tools/templates/tool-configs). Also `tsconfig.json`, but only when the
+  extension has a `src/custom.ts`; otherwise normalizing removes it.
 - **`static/cspell-ext.json`:** the `cspell` settings from `extension.config.json`, which the extension registers with
   Code Spell Checker.
 - **`static/commands.json`:** the commands, for the README's table: each command's title, what it changes (`locale` or
@@ -71,18 +74,18 @@ Don't edit these; the sync overwrites them.
     Settings of a language extension, filled from its `locale` and `friendlyName`. English variants use
     `manual-settings.english.md` instead, which advises replacing `en`.
 
-The sync also sets the `package.json` fields every extension shares: `private`, `repository`, `publisher`, `author`,
+Normalizing also sets the `package.json` fields every extension shares: `private`, `repository`, `publisher`, `author`,
 `contributors`, `bugs`, `engines.vscode` (copied from
 [`extension-runtime/package.json`](../extension-runtime/package.json)) and the `vsce` base URLs. It keeps every other
 value, and sorts the fields.
 
-The sync checks every `extension.config.json` against the runtime's schema first.
+`npm run normalize:extensions` checks every `extension.config.json` against the runtime's schema first.
 
 The tools read the extension's cspell configuration with
 [cspell-lib](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell-lib), the way Code Spell Checker
 does: the config's `cspell` in memory, every file it imports, and the files those import.
 
-The sync stops with an error on a dictionary setting that the README's table would show wrongly:
+Normalizing stops with an error on a dictionary setting that the README's table would show wrongly:
 
 - A `!name`, which disables a dictionary.
 - An override that names dictionaries and sets `language` or `languageId`. These set the locale and file type of the
@@ -91,9 +94,9 @@ The sync stops with an error on a dictionary setting that the README's table wou
 ## Checks
 
 `npm run check:extensions` changes nothing, and CI runs it on every pull request. It reports what a person has to fix,
-not the files the sync would change, because the workflow updates those after the merge. It fails on a config the sync
-rejects, and when a config says something its packages no longer back up. "Its packages" means the installed packages
-and the config's own `cspell`:
+not the files normalizing would change, because the workflow updates those after the merge. It fails on a config that
+normalizing rejects, and when a config says something its packages no longer back up. "Its packages" means the installed
+packages and the config's own `cspell`:
 
 - A command enables or disables a dictionary that none of them defines. cspell's built-in dictionaries don't count: an
   extension enables the dictionaries it brings.
@@ -117,5 +120,5 @@ workflow rebuilds it and pushes any change. Don't edit it.
 
 ## Extensions made by hand
 
-`hunspell-syntax` and `timestamp-hover` have no `extension.config.json`. The sync gives them only the shared
+`hunspell-syntax` and `timestamp-hover` have no `extension.config.json`. Normalizing gives them only the shared
 `package.json` fields.

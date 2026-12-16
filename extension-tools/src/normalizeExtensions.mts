@@ -1,5 +1,5 @@
 /**
- * Sync or check the extensions in `extensions/`, picked by folder.
+ * Normalize or check the extensions in `extensions/`, picked by folder.
  */
 
 import path from 'node:path';
@@ -9,8 +9,8 @@ import { configFileName, hasConfig, readConfig, readExtensionConfigValidator } f
 import type { ExtensionConfigValidator } from './config/index.mts';
 import { listExtensionRepoPaths } from './extension/index.mts';
 import { extensionsDir, readVscodeEngine } from './helpers/index.mts';
-import { syncExtension, syncPackageJson } from './syncExtension.mts';
-import type { FileChange } from './syncExtension.mts';
+import { normalizeExtension, normalizeExtensionPackageJson } from './normalizeExtension.mts';
+import type { FileChange } from './normalizeExtension.mts';
 
 export interface Finding {
     /** A repo path, e.g. `extensions/swedish/README.md`. */
@@ -18,22 +18,25 @@ export interface Finding {
     message: string;
 }
 
-export interface SyncResult {
+export interface NormalizeExtensionsResult {
     /** The files that changed, or with `check`, would change. */
     changes: (FileChange & { folder: string })[];
     /** With `check`: the drift between the configs and the installed packages. */
     drift: Finding[];
-    /** The number of folders synced. */
+    /** The number of folders normalized, or with `check`, checked. */
     count: number;
 }
 
 /**
- * Sync the extensions: an extension with an `extension.config.json` gets every file the sync writes; one without, the
+ * Normalize the extensions: an extension with an `extension.config.json` gets every derived file; one without, the
  * shared `package.json` fields.
  * @param folders - folders in `extensions/`. Default: all of them.
  * @param check - change nothing: report the files that would change, and the drift.
  */
-export async function syncExtensions(folders: string[], { check }: { check: boolean }): Promise<SyncResult> {
+export async function normalizeExtensions(
+    folders: string[],
+    { check }: { check: boolean },
+): Promise<NormalizeExtensionsResult> {
     const all = (await listExtensionRepoPaths()).map((repoPath) => path.basename(repoPath));
     for (const folder of folders) {
         if (!all.includes(folder)) throw new Error(`extensions/${folder}/package.json not found.`);
@@ -42,13 +45,13 @@ export async function syncExtensions(folders: string[], { check }: { check: bool
     await assertUniqueNames(all, validate);
 
     const vscodeEngine = await readVscodeEngine();
-    const result: SyncResult = { changes: [], drift: [], count: 0 };
+    const result: NormalizeExtensionsResult = { changes: [], drift: [], count: 0 };
     for (const folder of folders.length ? new Set(folders) : all) {
         const extensionDir = path.join(extensionsDir, folder);
         const configured = await hasConfig(extensionDir);
         const changes = configured
-            ? await syncExtension(extensionDir, { check, vscodeEngine, validate })
-            : await syncPackageJson(extensionDir, { check, vscodeEngine });
+            ? await normalizeExtension(extensionDir, { check, vscodeEngine, validate })
+            : await normalizeExtensionPackageJson(extensionDir, { check, vscodeEngine });
         result.changes.push(...changes.map((change) => ({ ...change, folder })));
         if (check && configured) {
             const file = `extensions/${folder}/${configFileName}`;

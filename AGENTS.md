@@ -51,8 +51,8 @@ Read the doc before changing that area. These are written for people too; [`CONT
 them.
 
 - [`docs/guides/new-extension.md`](docs/guides/new-extension.md): creating an extension.
-- [`docs/extension-anatomy.md`](docs/extension-anatomy.md): how the extensions are maintained centrally, and the files
-  the sync writes.
+- [`docs/extension-anatomy.md`](docs/extension-anatomy.md): how the extensions are maintained centrally, and the
+  normalized files.
 - [`docs/releasing.md`](docs/releasing.md): release-please, pre-release mode, runtime releases and publishing.
 - [`docs/style.md`](docs/style.md): where docs go, their audiences, wording and shared text.
 - [`extension-tools/README.md`](extension-tools/README.md): the tools, their API, and the generator's options.
@@ -60,12 +60,12 @@ them.
 
 ## Rules
 
-- **Synced extensions:** an extension with an `extension.config.json` is maintained centrally. Change that file with
-  `npm run extension-tools -- add|remove|set …`, which checks it and runs the sync, rather than by hand. Or edit the
-  shared files in `extension-runtime/`, `extension-tools/templates/sync/` and `static/`, and commit only those: a
-  workflow updates the extensions after the PR merges. Never edit the files the sync writes;
-  [Files the sync writes](docs/extension-anatomy.md#files-the-sync-writes) lists them. `hunspell-syntax` and
-  `timestamp-hover` are maintained by hand, except the shared `package.json` fields, which the sync writes.
+- **Normalized extensions:** an extension with an `extension.config.json` is maintained centrally. Change that file with
+  `npm run extension-tools -- add|remove|set …`, which checks it and normalizes the extension, rather than by hand. Or
+  edit the shared files in `extension-runtime/`, `extension-tools/templates/tool-configs/` and `static/`, and commit
+  only those: a workflow updates the extensions after the PR merges. Never edit the normalized files;
+  [Normalized files](docs/extension-anatomy.md#normalized-files) lists them. `hunspell-syntax` and `timestamp-hover` are
+  maintained by hand, except the shared `package.json` fields, which `npm run normalize:extensions` writes.
 - **New extensions:** create them with the generator, never by copying an extension, by following the `new-extension`
   skill: [`.claude/skills/new-extension/SKILL.md`](.claude/skills/new-extension/SKILL.md). A new dictionary is added to
   cspell-dicts first.

@@ -10,7 +10,7 @@ import { styleText } from 'node:util';
 
 import type { ExtensionConfig } from '../extension-runtime-api.mts';
 import { writeConfig } from '../config/index.mts';
-import { dictionaryNames, dictionaryStates, generateDictionariesTable } from '../syncExtension.mts';
+import { dictionaryNames, dictionaryStates, generateDictionariesTable } from '../normalizeExtension.mts';
 import { npmOutput } from './exec.mts';
 import { dictionaryCommands, json } from './writeExtension.mts';
 

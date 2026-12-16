@@ -33,7 +33,10 @@ describe('extensionsToTest', () => {
     });
 
     it('skips extension-tools', () => {
-        const changed = ['extension-tools/src/syncExtension.mts', 'extension-tools/templates/sync/tsdown.config.ts'];
+        const changed = [
+            'extension-tools/src/normalizeExtension.mts',
+            'extension-tools/templates/tool-configs/tsdown.config.ts',
+        ];
         assert.deepEqual(extensionsToTest(changed, all), { extensions: [], shared: false });
     });
 

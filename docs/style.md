@@ -69,8 +69,9 @@ their answers, such as the generator's.
 - **Natural language** in prose, not "language". The `--kind` value stays `language`.
 - **Enable** and **disable**, not "turn on" and "turn off". **Enabled** and **disabled**, not "on" and "off". This holds
   for dictionaries, natural languages, parsers, settings and modes alike.
-- No "sync" in docs for contributors. Say what happens, such as "the generator writes it". Docs for developers may say
-  "sync".
+- No "normalize" in docs for contributors. Say what happens, such as "the generator writes it". Docs for developers may
+  say "normalize the extensions".
+- **Sync** only for copying files from other repositories, as `npm run sync:remote-files` does.
 - `--yes` and other options without questions are for agents and experts. Guides for contributors use the questions.
 
 ## Shared text

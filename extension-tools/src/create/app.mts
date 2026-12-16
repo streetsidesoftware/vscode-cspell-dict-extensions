@@ -11,7 +11,7 @@ import { fetchCSpellPackages } from '../cspellPackages.mts';
 import type { CSpellPackage } from '../cspellPackages.mts';
 import { findExistingExtensions } from '../extension/index.mts';
 import { extensionsDir, languageOf, repoRoot } from '../helpers/index.mts';
-import { syncExtensions } from '../syncExtensions.mts';
+import { normalizeExtensions } from '../normalizeExtensions.mts';
 import { fetchArticle } from '../wikipedia.mts';
 import { npm } from './exec.mts';
 import { inquirerPrompter, noPrompter } from './prompt.mts';
@@ -112,10 +112,10 @@ async function generate(
     if (answers.kind === 'wordList') {
         await setUpWordList(destDir, config);
     }
-    // The files the sync owns or derives, and the package.json fields every extension shares.
-    const { changes } = await syncExtensions([answers.name], { check: false });
-    for (const { file } of changes) log(`sync ${file}`);
-    // Record the package.json fields the sync set, such as `engines`, in package-lock.json.
+    // The files normalizing owns or derives, and the package.json fields every extension shares.
+    const { changes } = await normalizeExtensions([answers.name], { check: false });
+    for (const { file } of changes) log(`normalize ${file}`);
+    // Record the package.json fields normalizing set, such as `engines`, in package-lock.json.
     npm(['install', '--package-lock-only'], destDir);
     // extension.js is committed.
     npm(['run', 'build'], destDir);

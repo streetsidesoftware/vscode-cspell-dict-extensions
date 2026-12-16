@@ -45,8 +45,8 @@ export interface WriteOptions {
 
 /**
  * Write the files a person owns into `destDir`: `extension.config.json`, a starter `package.json`, `README.md`,
- * `LICENSE` and the samples, and an empty `CHANGELOG.md` for release-please to fill. The sync writes the rest.
- * Existing files are never overwritten.
+ * `LICENSE` and the samples, and an empty `CHANGELOG.md` for release-please to fill. Normalizing the
+ * extension writes the rest. Existing files are never overwritten.
  * @param samples - the first is the `sample` in `extension.config.json`, which the VS Code test opens.
  * @returns the files written, relative to `destDir`.
  */
@@ -191,7 +191,7 @@ export function dictionaryCommands(
 }
 
 /**
- * The fields of `package.json` a person owns. `npm install` adds the dependency, and the sync fills
+ * The fields of `package.json` a person owns. `npm install` adds the dependency, and normalizing the extension fills
  * in the rest.
  */
 export function packageJson(answers: Answers): Partial<ExtensionPackageJson> {
@@ -217,14 +217,14 @@ const codeSpellChecker = link(
 );
 
 /**
- * An `@@inject` directive, which the sync fills in. It's a paragraph of its own, because inject-markdown reads only one
- * directive from a line, and comments in the same array are written on one line.
+ * An `@@inject` directive, which normalizing the extension fills in. It's a paragraph of its own, because
+ * inject-markdown reads only one directive from a line, and comments in the same array are written on one line.
  */
 function inject(marker: string, kind: 'inject' | 'inject-table' = 'inject'): MDParagraph {
     return paragraph(comment(`@@${kind}: ${marker}`));
 }
 
-/** The starter README, with the `@@inject` sections the sync fills in. */
+/** The starter README, with the `@@inject` sections that normalizing the extension fills in. */
 export function readme(answers: Answers): string {
     const title = heading(1, displayName(answers));
     const requirements = inject(

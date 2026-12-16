@@ -1,6 +1,6 @@
 /**
  * The commands that read or change one extension: `info`, `add`, `remove` and `set`. Each change is checked against
- * the schema, written, and followed by the sync of that extension.
+ * the schema and written, and then that extension is normalized.
  *
  * Without the options, a command asks in the terminal. With them, it never asks, so agents and scripts can use it.
  */
@@ -21,7 +21,7 @@ import { pickExtension, removeExtension } from './extension/index.mts';
 import type { Extension } from './extension/index.mts';
 import { factsText, readFacts } from './info.mts';
 import { addSampleArticles, addSampleFiles, listSamples, removeSample } from './samples.mts';
-import { syncExtensions } from './syncExtensions.mts';
+import { normalizeExtensions } from './normalizeExtensions.mts';
 
 const extensionOption = () =>
     new Option('-e, --extension <folder>', 'the folder in extensions/ (default: the one the command runs in)');
@@ -99,7 +99,7 @@ export function addEditCommands(program: Command): void {
                 ? await addSampleFiles(extension.dir, files, cwd())
                 : await addSampleArticles(extension.dir, languageLocale(config), options.title ?? []);
             for (const sample of added) console.log(`Added ${sample}`);
-            await sync(extension);
+            await normalizeAndLog(extension);
         });
 
     const remove = program.command('remove').description('Remove commands, samples or an unreleased extension.');
@@ -137,7 +137,7 @@ export function addEditCommands(program: Command): void {
                 ));
             await removeSample(extension.dir, config, file);
             console.log(`Removed ${file}`);
-            await sync(extension);
+            await normalizeAndLog(extension);
         });
     remove
         .command('extension')
@@ -178,7 +178,7 @@ export function addEditCommands(program: Command): void {
         });
 }
 
-/** Read the config, change it, write it, and sync the extension. */
+/** Read the config, change it, write it, and normalize the extension. */
 async function change(
     folder: string | undefined,
     edit: (extension: Extension, config: ExtensionConfig) => Promise<ExtensionConfig>,
@@ -190,11 +190,11 @@ async function change(
     if (drift.length) throw new Error(`Not changed:\n${drift.map((message) => `  ${message}`).join('\n')}`);
     await writeConfig(extension.dir, config);
     console.log(`Updated extensions/${extension.folder}/extension.config.json`);
-    await sync(extension);
+    await normalizeAndLog(extension);
 }
 
-async function sync(extension: Extension): Promise<void> {
-    const { changes } = await syncExtensions([extension.folder], { check: false });
+async function normalizeAndLog(extension: Extension): Promise<void> {
+    const { changes } = await normalizeExtensions([extension.folder], { check: false });
     for (const { file } of changes) console.log(`Updated extensions/${extension.folder}/${file}`);
 }
 

@@ -98,8 +98,8 @@ generator README lists them.
 - **If it fails:**
   - On a missing or invalid value, nothing was written. Fix that option and run it again.
   - If `extensions/<name>/` exists, ask before passing `--force`, which replaces it.
-  - If it fails after creating the folder (installing or the sync), show the user the error, and stop. Leave the folder
-    for them to look at.
+  - If it fails after creating the folder (installing its packages or normalizing it), show the user the error, and
+    stop. Leave the folder for them to look at.
 
 - **After it,** change the extension with `npm run extension-tools -- <command> -e <name>`, not by editing
   `extension.config.json`: `info` shows it, `add command`, `remove command`, `add sample`, `remove sample` and `set`
@@ -140,7 +140,7 @@ generator README lists them.
 
 - **Do:** read `extensions/<name>/README.md`. The generator writes it complete, including when each dictionary is
   enabled. Add only what users should know, such as where the words come from. Keep the `@@inject` markers and the
-  commands section. The sync fills those sections in.
+  commands section. `npm run normalize:extensions` fills those sections in.
 
 ### 8. Run every check
 

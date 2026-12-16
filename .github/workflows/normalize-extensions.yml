@@ -1,6 +1,6 @@
-name: " 🔄 Sync Extensions"
+name: " 🔄 Normalize Extensions"
 
-# After a change lands on main, write the files the sync maintains and open a pull request with any change.
+# After a change lands on main, normalize the extensions and open a pull request with any change.
 # Run by hand on a branch, it does the same for that branch, with a pull request into it.
 # Its `chore:` title releases nothing. To release the extensions it changes, retitle it `fix:` before merging.
 
@@ -20,7 +20,7 @@ env:
   NPM_CONFIG_AUDIT: false
 
 jobs:
-  sync-extensions:
+  normalize-extensions:
     if: github.repository_owner == 'streetsidesoftware'
     runs-on: ubuntu-latest
     steps:
@@ -36,8 +36,8 @@ jobs:
       - run: npm ci
       - run: npm run setup
 
-      - name: Sync
-        run: npm run sync:extensions
+      - name: Normalize the extensions
+        run: npm run normalize:extensions
 
       - name: PR Body
         id: pr-body
@@ -47,12 +47,12 @@ jobs:
           message: |
             Update the extensions after a change to shared files or packages. This title releases nothing. To release the extensions this changes, retitle it `fix:` before merging.
 
-      # Uses the automation app, so that the pull request's own workflows run, and format and build what the sync wrote.
+      # Uses the automation app, so that the pull request's own workflows run, and format and build the normalized files.
       - name: Create PR
         uses: streetsidesoftware/actions/.github/actions/pr@v1
         with:
           commit-message: "chore: update the extensions from shared files and packages"
-          branch: sync-extensions-${{ github.ref_name }}
+          branch: normalize-extensions-${{ github.ref_name }}
           base: ${{ github.ref_name }}
           title: "chore: update the extensions from shared files and packages"
           body: ${{ steps.pr-body.outputs.body }}

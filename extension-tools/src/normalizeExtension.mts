@@ -1,17 +1,19 @@
 // cspell:ignore elisp
 
 /**
- * Sync one extension with `extension-runtime/` and its `extension.config.json`.
+ * Normalize one extension: write the files derived from its `extension.config.json`, the shared files and the installed
+ * dictionaries.
  *
- * The sync writes:
- * - the tool configs, copied from `extension-tools/templates/sync/`;
+ * It writes:
+ * - the tool configs, copied from `extension-tools/templates/tool-configs/`;
  * - `static/cspell-ext.json`, `static/commands.json` and `static/dictionaries.json`, generated from the config and
  *   the installed dictionaries;
  * - `package.json`: the fields every extension shares, and the fields derived from the config, sorted. It keeps every
  *   other value;
  * - the `@@inject` sections of `README.md`.
  *
- * An extension without an `extension.config.json` only gets the shared `package.json` fields; see `syncPackageJson`.
+ * An extension without an `extension.config.json` only gets the shared `package.json` fields; see
+ * `normalizeExtensionPackageJson`.
  *
  * It removes a generated file the extension no longer has. It creates `cspell.config.yaml` when it's missing; after
  * that, the file belongs to the extension. It leaves every other file alone.
@@ -39,14 +41,14 @@ import type { ExtensionConfigValidator } from './config/index.mts';
 import { configFileName, readConfig, writeConfig } from './config/index.mts';
 
 const cspellExtPath: CSpellExtPath = 'static/cspell-ext.json';
-const templateDir = path.join(import.meta.dirname, '../templates/sync');
+const templateDir = path.join(import.meta.dirname, '../templates/tool-configs');
 
-/** Template files whose names can't be used in `templates/sync/`. */
+/** Template files whose names can't be used in `templates/tool-configs/`. */
 const renamedTemplateFiles: Record<string, string> = {
     gitignore: '.gitignore',
 };
 
-/** Files the sync creates when they're missing. After that, they belong to the extension. */
+/** Files created when they're missing. After that, they belong to the extension. */
 const starterFiles: Record<string, string> = {
     // Lint checks the extension's own files with its dictionaries.
     'cspell.config.yaml': 'import:\n  - ./static/cspell-ext.json\n',
@@ -55,7 +57,7 @@ const starterFiles: Record<string, string> = {
 /** Files vsce packages when the extension has them. vsce fails on a `files` pattern that matches nothing. */
 const optionalPackagedFiles = ['COPYING'];
 
-export interface SyncOptions {
+export interface NormalizeExtensionOptions {
     /** Only report the files that would change. */
     check?: boolean;
     /** The `engines.vscode` of the runtime's package.json. */
@@ -71,11 +73,14 @@ export interface FileChange {
 }
 
 /**
- * Sync one extension.
+ * Normalize one extension.
  * @param extensionDir - the extension's directory, as an absolute path.
  * @returns the files that changed (or would change with `check`).
  */
-export async function syncExtension(extensionDir: string, options: SyncOptions): Promise<FileChange[]> {
+export async function normalizeExtension(
+    extensionDir: string,
+    options: NormalizeExtensionOptions,
+): Promise<FileChange[]> {
     const config = await readConfig(extensionDir, options.validate);
     const hasCustom = await exists(path.join(extensionDir, 'src/custom.ts'));
     const files = await extensionFiles(extensionDir, config, hasCustom);
@@ -86,31 +91,31 @@ export async function syncExtension(extensionDir: string, options: SyncOptions):
         ...((await writeConfig(extensionDir, config, options))
             ? [{ file: configFileName, action: 'update' as const }]
             : []),
-        ...(await writeSyncedPackageJson(extensionDir, { ...pkg, ...derived }, options)),
+        ...(await writeNormalizedPackageJson(extensionDir, { ...pkg, ...derived }, options)),
         ...(await writeFiles(extensionDir, files, options.check)),
         ...(await createMissingFiles(extensionDir, options.check)),
         ...(await removeUnusedFiles(extensionDir, files, options.check)),
     ];
     // The README is filled from the files in `static/`. With `check`, they aren't written, so when they're out of
     // date the README can't be checked yet; the check fails on them anyway.
-    if (!(options.check && changes.length)) changes.push(...(await syncReadme(extensionDir, options.check)));
+    if (!(options.check && changes.length)) changes.push(...(await normalizeReadme(extensionDir, options.check)));
     return changes;
 }
 
 /**
- * Sync an extension that has no `extension.config.json`, such as one maintained by hand: only the `package.json` fields
- * every extension shares.
+ * Normalize the `package.json` of an extension that has no `extension.config.json`, such as one maintained by hand: only
+ * the fields every extension shares.
  * @returns the files that changed (or would change with `check`).
  */
-export async function syncPackageJson(
+export async function normalizeExtensionPackageJson(
     extensionDir: string,
-    options: Pick<SyncOptions, 'check' | 'vscodeEngine'>,
+    options: Pick<NormalizeExtensionOptions, 'check' | 'vscodeEngine'>,
 ): Promise<FileChange[]> {
-    return writeSyncedPackageJson(extensionDir, await readExtensionPackageJson(extensionDir), options);
+    return writeNormalizedPackageJson(extensionDir, await readExtensionPackageJson(extensionDir), options);
 }
 
 /**
- * The files the sync owns or derives, by their path relative to the extension.
+ * The files normalizing owns or derives, by their path relative to the extension.
  */
 async function extensionFiles(
     extensionDir: string,
@@ -129,13 +134,13 @@ async function extensionFiles(
 }
 
 /** Write the extension's `package.json` with the shared fields. */
-async function writeSyncedPackageJson(
+async function writeNormalizedPackageJson(
     extensionDir: string,
     pkg: ExtensionPackageJson,
-    options: Pick<SyncOptions, 'check' | 'vscodeEngine'>,
+    options: Pick<NormalizeExtensionOptions, 'check' | 'vscodeEngine'>,
 ): Promise<FileChange[]> {
-    const synced = withSharedFields(extensionRepoPath(extensionDir), pkg, options.vscodeEngine);
-    return (await writeExtensionPackageJson(extensionDir, synced, options))
+    const normalized = withSharedFields(extensionRepoPath(extensionDir), pkg, options.vscodeEngine);
+    return (await writeExtensionPackageJson(extensionDir, normalized, options))
         ? [{ file: 'package.json', action: 'update' }]
         : [];
 }
@@ -193,7 +198,7 @@ async function removeUnusedFiles(
     return changes;
 }
 
-async function syncReadme(extensionDir: string, check: boolean | undefined): Promise<FileChange[]> {
+async function normalizeReadme(extensionDir: string, check: boolean | undefined): Promise<FileChange[]> {
     const readme = path.join(extensionDir, 'README.md');
     if (!(await exists(readme))) return [];
     const injected = await format(readme, await injectReadme(readme));
