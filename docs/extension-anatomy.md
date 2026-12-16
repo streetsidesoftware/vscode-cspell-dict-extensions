@@ -15,8 +15,7 @@ so a change in one place reaches every extension.
 
 To change one extension, edit its `extension.config.json` with `npm run extension-tools`, which also writes that
 extension's files. Commit them. To change every extension, edit the shared files in `extension-runtime/` and `static/`,
-and commit only those. After the pull request merges, a workflow runs the sync and opens a pull request with the updated
-extensions.
+and commit only those. After the pull request merges, a workflow opens a pull request with the updated extensions.
 
 ## Files you edit
 
@@ -28,21 +27,21 @@ extensions.
 - `samples/` and `images/`.
 - `LICENSE`: the license of the extension's own code, `GPL-3.0-or-later` unless the generator's `--license` set another.
   The extension includes its dictionaries or parsers unchanged, and each keeps its own license in its package.
-- `cspell.config.yaml`. The sync creates it when it's missing, importing `./static/cspell-ext.json`, so the extension's
-  dictionaries work when you open its folder. After that, it's yours: add `words`, `language` or other settings there.
+- `cspell.config.yaml`: imports `./static/cspell-ext.json`, so the extension's dictionaries work when you open its
+  folder. Add `words`, `language` or other settings there.
 - `src/custom.ts`, optional: code only this extension needs.
 - The other fields of `package.json`, such as `dependencies`.
 
 release-please writes `CHANGELOG.md` and the `version` in `package.json`. The generator creates `CHANGELOG.md` empty:
 release-please keeps any text it finds before the first version heading.
 
-## Files the sync writes
+## Generated files
 
-Don't edit these; the sync overwrites them.
+Don't edit these. `npm run normalize:extensions` overwrites them.
 
 - **Tool configs:** `tsdown.config.ts`, `.vscode/*` and `.gitignore`, copied from
-  [`templates/sync/`](../extension-tools/templates/sync). Also `tsconfig.json`, but only when the extension has a
-  `src/custom.ts`; otherwise the sync removes it.
+  [`templates/tool-configs/`](../extension-tools/templates/tool-configs). Also `tsconfig.json`, but only when the
+  extension has a `src/custom.ts`.
 - **`static/cspell-ext.json`:** the `cspell` settings from `extension.config.json`, which the extension registers with
   Code Spell Checker.
 - **`static/commands.json`:** the commands, for the README's table: each command's title, what it changes (`locale` or
@@ -71,29 +70,19 @@ Don't edit these; the sync overwrites them.
     Settings of a language extension, filled from its `locale` and `friendlyName`. English variants use
     `manual-settings.english.md` instead, which advises replacing `en`.
 
-The sync also sets the `package.json` fields every extension shares: `private`, `repository`, `publisher`, `author`,
-`contributors`, `bugs`, `engines.vscode` (copied from
-[`extension-runtime/package.json`](../extension-runtime/package.json)) and the `vsce` base URLs. It keeps every other
-value, and sorts the fields.
-
-The sync checks every `extension.config.json` against the runtime's schema first.
+The `package.json` fields that every extension shares are in
+[`packageJson.mts`](../extension-tools/src/extension/packageJson.mts).
 
 The tools read the extension's cspell configuration with
 [cspell-lib](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell-lib), the way Code Spell Checker
 does: the config's `cspell` in memory, every file it imports, and the files those import.
 
-The sync stops with an error on a dictionary setting that the README's table would show wrongly:
-
-- A `!name`, which disables a dictionary.
-- An override that names dictionaries and sets `language` or `languageId`. These set the locale and file type of the
-  files it matches. They don't select the files.
-
 ## Checks
 
 `npm run check:extensions` changes nothing, and CI runs it on every pull request. It reports what a person has to fix,
-not the files the sync would change, because the workflow updates those after the merge. It fails on a config the sync
-rejects, and when a config says something its packages no longer back up. "Its packages" means the installed packages
-and the config's own `cspell`:
+not generated files that are out of date, because a workflow updates those after the merge. It fails on an invalid
+config, and when a config says something its packages no longer back up. "Its packages" means the installed packages and
+the config's own `cspell`:
 
 - A command enables or disables a dictionary that none of them defines. cspell's built-in dictionaries don't count: an
   extension enables the dictionaries it brings.
@@ -117,29 +106,7 @@ workflow rebuilds it and pushes any change. Don't edit it.
 
 ## Extensions made by hand
 
-`avro`, `hunspell-syntax` and `timestamp-hover` have no `extension.config.json`. The sync gives them only the shared
-`package.json` fields.
+An extension without an `extension.config.json` is maintained by hand. Only its shared `package.json` fields are
+generated.
 
-A release tag starts the Publish workflow only when it matches a pattern in `on.push.tags` in
-[`publish.yml`](../.github/workflows/publish.yml). The patterns cover names that start with `code-spell-checker-`. If
-the `name` in the extension's `package.json` doesn't, add a pattern for it in the pull request that adds the extension,
-such as `avro@*`. No workflow adds it. Without it, a maintainer has to publish each release manually.
-
-## Files copied from other repositories
-
-An extension made by hand can hold a copy of a file that another repository maintains. Change the file there, not here.
-The grammars in `extensions/avro/syntaxes/` and `extensions/hunspell-syntax/syntaxes/`, for example, come from
-[Jason3S/avro.tmLanguage](https://github.com/Jason3S/avro.tmLanguage) and
-[Jason3S/hunspell.tmLanguage](https://github.com/Jason3S/hunspell.tmLanguage).
-
-Such an extension has a `sync:remote-files` script in its `package.json`, which copies its files with
-[copy-github-files](https://www.npmjs.com/package/@streetsidesoftware/copy-github-files). Each week, the " 🔗 Sync
-Remote Files" workflow runs `npm run sync:remote-files` at the root, which runs the script of every extension that has
-one. The workflow opens a pull request when a file changed.
-
-The files come from the other repository's latest GitHub release, or from its default branch when it has no release.
-
-Add the copied files to `.prettierignore`, so that Prettier doesn't change them.
-
-An extension with an `extension.config.json` can't have a `sync:remote-files` script: the sync replaces all of its
-`scripts`.
+Don't edit a grammar that comes from another repository. Change it there: a workflow overwrites the copy here.

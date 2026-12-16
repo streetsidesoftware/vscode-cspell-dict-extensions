@@ -51,8 +51,8 @@ Read the doc before changing that area. These are written for people too; [`CONT
 them.
 
 - [`docs/guides/new-extension.md`](docs/guides/new-extension.md): creating an extension.
-- [`docs/extension-anatomy.md`](docs/extension-anatomy.md): how the extensions are maintained centrally, and the files
-  the sync writes.
+- [`docs/extension-anatomy.md`](docs/extension-anatomy.md): how the extensions are maintained centrally, and the
+  generated files.
 - [`docs/releasing.md`](docs/releasing.md): release-please, pre-release mode, runtime releases and publishing.
 - [`docs/style.md`](docs/style.md): where docs go, their audiences, wording and shared text.
 - [`extension-tools/README.md`](extension-tools/README.md): the tools, their API, and the generator's options.
@@ -60,15 +60,12 @@ them.
 
 ## Rules
 
-- **Synced extensions:** an extension with an `extension.config.json` is maintained centrally. Change that file with
-  `npm run extension-tools -- add|remove|set …`, which checks it and runs the sync, rather than by hand. Or edit the
-  shared files in `extension-runtime/`, `extension-tools/templates/sync/` and `static/`, and commit only those: a
-  workflow updates the extensions after the PR merges. Never edit the files the sync writes;
-  [Files the sync writes](docs/extension-anatomy.md#files-the-sync-writes) lists them. `avro`, `hunspell-syntax` and
-  `timestamp-hover` are maintained by hand, except the shared `package.json` fields, which the sync writes.
-- **Copied files:** an extension with a `sync:remote-files` script holds files copied from another repository. The
-  script names them, such as `avro.tmLanguage.json` in `extensions/avro/syntaxes/`. Never edit them here (see
-  [Files copied from other repositories](docs/extension-anatomy.md#files-copied-from-other-repositories)).
+- **Extensions with a config:** an extension with an `extension.config.json` is maintained centrally. Change that file
+  with `npm run extension-tools -- add|remove|set …`, which checks it and updates the extension's files, rather than by
+  hand. Or edit the shared files in `extension-runtime/`, `extension-tools/templates/tool-configs/` and `static/`, and
+  commit only those: a workflow updates the extensions after the PR merges. Never edit the
+  [generated files](docs/extension-anatomy.md#generated-files). An extension without an `extension.config.json` is
+  [maintained by hand](docs/extension-anatomy.md#extensions-made-by-hand).
 - **New extensions:** create them with the generator, never by copying an extension, by following the `new-extension`
   skill: [`.claude/skills/new-extension/SKILL.md`](.claude/skills/new-extension/SKILL.md). A new dictionary is added to
   cspell-dicts first.
@@ -77,7 +74,7 @@ them.
   the end of the sample: `words` for real words, `ignore` for names and other non-words. Leave `samples/cspell.json` as
   the generator wrote it.
 - **Generated after merge:** never edit or regenerate the root README lists, `static/generated/`,
-  `dict-extensions.code-workspace`, `release-please-config.json` or the `extension` options in `.github/workflows/`. A
+  `dict-extensions.code-workspace`, `release-please-config.json` or the extension lists in `.github/workflows/`. A
   workflow runs `gen:readme`, `gen:release-please` and `gen:workflow` after a PR merges.
 - **Shared text:** `gen:readme` also injects the templates in `docs/templates/` into `CONTRIBUTING.md`, `docs/` and the
   extension-tools README after merge. Edit the template, never the injected text between its `@@inject` markers.

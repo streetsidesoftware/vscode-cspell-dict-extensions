@@ -7,10 +7,10 @@ The tools that create and maintain the extensions in [`extensions/`](../extensio
   [Create an extension](#create-an-extension).
 - [`cli.mts`](./cli.mts), with a command for each job. `cli.mts --help` lists them, and `cli.mts <command> --help` shows
   a command's options:
-  - `sync [folder…]` (`npm run sync:extensions`): writes the files the sync maintains. See
-    [Anatomy of an extension](../docs/extension-anatomy.md).
-  - `check [folder…]` (`npm run check:extensions`): changes nothing, and fails when the sync rejects a config or a
-    config has drifted from its packages. See [Checks](../docs/extension-anatomy.md#checks).
+  - `normalize-extensions [folder…]` (`npm run normalize:extensions`): writes the
+    [generated files](../docs/extension-anatomy.md#generated-files).
+  - `check [folder…]` (`npm run check:extensions`): changes nothing, and fails when a config is invalid or has drifted
+    from its packages. See [Checks](../docs/extension-anatomy.md#checks).
   - `packages [word…]` (`npm run list:packages`): lists the published dictionaries and parsers.
   - `fetch-sample <locale> [title]` (`npm run fetch:sample`): fetches a sample text from Wikipedia.
   - The commands below work on one extension, and run with `npm run extension-tools -- <command>`. They pick the
@@ -29,7 +29,7 @@ The tools that create and maintain the extensions in [`extensions/`](../extensio
   - `remove extension <folder>`: deletes an extension that was never released.
 
   Each change is checked against the schema and against the installed packages, as `check` does, then written to
-  `extension.config.json` and followed by the sync.
+  `extension.config.json`, and the extension's generated files are updated.
 
 - The `set-prerelease` workflow: [`set-prerelease-mode.mts`](./set-prerelease-mode.mts), which enables or disables an
   extension's pre-release mode. It uses only `node:` modules, because the workflow runs it before `npm ci`.
@@ -81,7 +81,7 @@ also adds the words of the package and dictionary names and the dictionaries tab
 
 It writes the files a person owns into `extensions/<name>` (the directory must not exist yet): `extension.config.json`,
 a starter `package.json`, `README.md`, `LICENSE`, a sample and an empty `CHANGELOG.md` for release-please to fill. Then
-it installs the packages and runs `npm run sync:extensions`, which writes the rest, as for every other extension.
+it installs the packages and writes the generated files.
 
 The sample is what the tests spell check, and the VS Code test opens it. To bring your own, pass `--sample-file <file>`,
 once for each file: it is copied into `samples/` under its own name, and the VS Code test opens the first one. Use it

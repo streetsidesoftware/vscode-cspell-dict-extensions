@@ -17,15 +17,11 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 
 ## A new extension
 
-Before you merge the pull request of an extension whose package name doesn't start with `code-spell-checker-`, check
-that it adds a tag pattern to the Publish workflow. See
-[Extensions made by hand](extension-anatomy.md#extensions-made-by-hand).
-
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
 `ci: Update README, Extension Lists and Config Schema` PR. It adds the extension to the README lists and to
-`release-please-config.json`. It also adds the extension to the choices for running the Publish and Set Prerelease
-workflows manually. That PR releases nothing. Once it merges, release-please includes the extension in its next release
-PR, with the extension's first `feat:` commit. Merging that release PR publishes the first release.
+`release-please-config.json`. It also adds the extension to the Publish and Set Prerelease workflows. That PR releases
+nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
+`feat:` commit. Merging that release PR publishes the first release.
 
 Before you merge that release PR, give the extension an icon of its own. The generator adds the icon that most of the
 extensions share. The VS Code Marketplace has rejected new extensions with that icon, because it's too similar to an
@@ -42,27 +38,19 @@ Disabling it is a `fix:` commit, so the next release is a stable version above t
 
 ## Releasing a runtime change
 
-Every synced extension bundles the runtime into its `extension.js`, which is committed. `avro`, `hunspell-syntax` and
-`timestamp-hover` don't use it. On every pull request, the `autofix.ci` workflow rebuilds each `extension.js` and pushes
-any change to the pull request. So a runtime change that alters what an extension ships changes that extension's files
-in the same commit. A `fix:` or `feat:` commit then releases each of those extensions with that commit's bump and
-changelog line. A change that leaves every `extension.js` the same releases no extension. A `chore:` commit releases
-nothing. The changed `extension.js` files show the reviewer which extensions a pull request releases.
+Every extension with an `extension.config.json` bundles the runtime into its `extension.js`, which is committed. On
+every pull request, the `autofix.ci` workflow rebuilds each `extension.js` and pushes any change to the pull request. So
+a runtime change that alters what an extension ships changes that extension's files in the same commit. A `fix:` or
+`feat:` commit then releases each of those extensions with that commit's bump and changelog line. A change that leaves
+every `extension.js` the same releases no extension. A `chore:` commit releases nothing. The changed `extension.js`
+files show the reviewer which extensions a pull request releases.
 
 ## Releasing a change to shared files
 
-After a pull request merges, the " 🔄 Sync Extensions" workflow opens a
-`chore: update the extensions from shared files and packages` PR when the sync changes any file. A change to `static/`
-or the templates reaches the extensions in that PR, not in the pull request that made it. Its `chore:` title releases
-nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:` before merging.
-That releases every extension in its file list.
-
-## Releasing a change to copied files
-
-Each week, the " 🔗 Sync Remote Files" workflow opens a `chore: sync remote files` PR when a
-[file copied from another repository](extension-anatomy.md#files-copied-from-other-repositories) changed. Its `chore:`
-title releases nothing, and the changes ship with each extension's next release. To release them now, retitle it `fix:`
-before merging.
+After a pull request merges, a workflow opens a `chore: update the extensions from shared files and packages` PR when an
+extension's generated files change. A change to `static/` or the templates reaches the extensions in that PR, not in the
+pull request that made it. Its `chore:` title releases nothing, and the changes ship with each extension's next release.
+To release them now, retitle it `fix:` before merging. That releases every extension in its file list.
 
 ## The release PR
 
