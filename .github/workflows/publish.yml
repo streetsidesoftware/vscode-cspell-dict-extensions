@@ -78,6 +78,7 @@ on:
           - extensions/vietnamese
           - extensions/win32
   push:
+    # The tags are generated after a merge. Don't edit them.
     tags:
       - "avro@*"
       - "caret-annotations@*"

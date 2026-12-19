@@ -19,9 +19,9 @@ A `feat:` or `fix:` commit releases the extensions it changes. A `chore:`, `ci:`
 
 After a new extension's pull request merges, the " 🔗 Update Extension Lists" workflow opens a
 `ci: Update README, Extension Lists and Config Schema` PR. It adds the extension to the README lists and to
-`release-please-config.json`. It also adds the extension to the Publish and Set Prerelease workflows. That PR releases
-nothing. Once it merges, release-please includes the extension in its next release PR, with the extension's first
-`feat:` commit. Merging that release PR publishes the first release.
+`release-please-config.json`. It also adds the extension to the Publish and Set Prerelease workflows, so that the
+extension's release tag starts Publish. That PR releases nothing. Once it merges, release-please includes the extension
+in its next release PR, with the extension's first `feat:` commit. Merging that release PR publishes the first release.
 
 Before you merge that release PR, give the extension an icon of its own. The generator adds the icon that most of the
 extensions share. The VS Code Marketplace has rejected new extensions with that icon, because it's too similar to an
