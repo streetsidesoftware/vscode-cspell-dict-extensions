@@ -44,15 +44,15 @@ Don't edit these. `npm run normalize:extensions` overwrites them.
 - **Tool configs:** `tsdown.config.ts`, `.vscode/*` and `.gitignore`, copied from
   [`templates/tool-configs/`](../extension-tools/templates/tool-configs). Also `tsconfig.json`, but only when the
   extension has a `src/custom.ts`.
-- **`static/cspell-ext.json`:** the `cspell` settings from `extension.config.json`, which the extension registers with
-  Code Spell Checker.
+- **`static/cspell-ext.json`:** generated from the `cspell` settings in `extension.config.json` and the installed
+  dictionaries. The extension registers it with Code Spell Checker.
 - **`static/commands.json` and `static/dictionaries.json`:** the rows of the README's tables.
 - **`package.json` fields:** the fields set in
   [`normalizeExtension.mts`](../extension-tools/src/normalizeExtension.mts), and the fields every extension shares, set
   in [`packageJson.mts`](../extension-tools/src/extension/packageJson.mts).
 
-  The `files` field is generated too. It lists what vsce packages. Don't add a `.vscodeignore`: vsce refuses an
-  extension that has both, so CI's packaging step fails.
+  One of them, `files`, lists what vsce packages. Don't add a `.vscodeignore`: vsce refuses an extension that has both,
+  so CI's packaging step fails.
 
   The packaged `node_modules` holds only the dictionaries or parsers the extension includes, with their own `@cspell/*`
   dependencies. They can't be bundled into `extension.js` like the extension's code. `static/cspell-ext.json` imports
@@ -68,8 +68,8 @@ Don't edit these. `npm run normalize:extensions` overwrites them.
 `npm run check:extensions` changes nothing, and CI runs it on every pull request. It reports what a person has to fix,
 not generated files that are out of date, because a workflow updates those after the merge. It fails when an extension's
 files can't be generated, such as from an invalid config or a dictionary setting the tools don't support. It also fails
-when a command or `locale` in a config names a dictionary or locale that neither the installed packages nor the config's
-own `cspell` has. [`drift.mts`](../extension-tools/src/drift.mts) has the rules.
+when a config names a dictionary or a locale that isn't defined in the installed packages or in the config's own
+`cspell`. [`drift.mts`](../extension-tools/src/drift.mts) has the rules.
 
 `npm run check:extension -- <folder>` runs it for one extension, along with the build, the sample spell check, Prettier
 and the repo's spell check. `--vscode` adds the VS Code test.
