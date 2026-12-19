@@ -16,8 +16,8 @@
       "comment": "The text can be in any notation, so it's left plain",
       "begin": "^---\\s*$",
       "end": "^---\\s*$",
-      "beginCaptures": { "0": { "name": "punctuation.definition.front-matter.begin.caret" } },
-      "endCaptures": { "0": { "name": "punctuation.definition.front-matter.end.caret" } }
+      "beginCaptures": { "0": { "name": "punctuation.definition.tag.front-matter.begin.caret" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.front-matter.end.caret" } }
     },
     "comment": {
       "match": "^\\s*(//.*)$",
@@ -32,13 +32,13 @@
       "match": "^\\s*(?:(\\d+)\\s+)?([>|^])(?=\\s|$)",
       "captures": {
         "1": { "name": "constant.numeric.line-number.caret" },
-        "2": { "name": "punctuation.definition.source.caret" }
+        "2": { "name": "punctuation.definition.tag.source.caret" }
       }
     },
     "annotation": {
       "begin": "^\\s*(#)(?=\\s|$)",
       "end": "$",
-      "beginCaptures": { "1": { "name": "punctuation.definition.annotation.caret" } },
+      "beginCaptures": { "1": { "name": "punctuation.definition.tag.annotation.caret" } },
       "patterns": [
         { "include": "#mask" },
         { "include": "#marks" },
@@ -50,11 +50,11 @@
     "mask": {
       "comment": "Text that no annotation uses. It's the only row with several groups of marks",
       "match": "\\G\\s+(-[-\\s]*)$",
-      "captures": { "1": { "name": "keyword.operator.marks.caret" } }
+      "captures": { "1": { "name": "keyword.control.marks.caret" } }
     },
     "marks": {
       "match": "\\G\\s+([-^]+)(?=\\s|$)",
-      "captures": { "1": { "name": "keyword.operator.marks.caret" } }
+      "captures": { "1": { "name": "keyword.control.marks.caret" } }
     },
     "attribute": {
       "comment": "Only on a row without marks",
@@ -67,7 +67,7 @@
     },
     "continuation": {
       "match": "\\\\$",
-      "name": "keyword.operator.continuation.caret"
+      "name": "keyword.control.continuation.caret"
     },
     "label": {
       "match": "\\S+?(?=\\\\$|\\s|$)",
@@ -76,7 +76,7 @@
     "transformed-text": {
       "match": "^\\s*(=)(?:\\s+(.*))?$",
       "captures": {
-        "1": { "name": "punctuation.definition.transformed-text.caret" },
+        "1": { "name": "punctuation.definition.tag.transformed-text.caret" },
         "2": { "name": "markup.inserted.caret" }
       }
     }
