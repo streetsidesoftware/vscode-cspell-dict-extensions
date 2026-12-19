@@ -17,7 +17,7 @@ import { repoRoot } from './lib/repo.mts';
 
 const workflowsDir = path.join(repoRoot, '.github/workflows');
 
-// The `extension` choice input of a workflow.
+// Where a workflow lists the choices of its `extension` input.
 const extensionOptions = 'on.workflow_dispatch.inputs.extension.options';
 
 // A fixed locale, so the order doesn't depend on the machine.
@@ -46,7 +46,8 @@ async function main(): Promise<void> {
 }
 
 /**
- * Change a workflow file. Its comments are kept.
+ * Change a workflow file, and keep its comments.
+ *
  * @param workflowFile - file name in `.github/workflows`
  * @param update - changes the parsed workflow
  */
@@ -59,6 +60,7 @@ async function updateWorkflow(workflowFile: string, update: (doc: yaml.Document)
 
 /**
  * Replace the values of a list in a workflow.
+ *
  * @param doc - the workflow
  * @param keyPath - the list's keys, joined with dots
  * @param values - the new values, in order

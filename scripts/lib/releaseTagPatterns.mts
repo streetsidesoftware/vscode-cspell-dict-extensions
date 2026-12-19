@@ -5,6 +5,7 @@ const sharedPrefix = 'code-spell-checker-';
  *
  * A release tag is `<package name>@<version>`. One pattern covers every `code-spell-checker-` extension. Each other
  * extension gets a pattern of its own, so that the tags of the repo's other packages match nothing.
+ *
  * @param packageNames - the extensions' package names
  */
 export function releaseTagPatterns(packageNames: string[]): string[] {
