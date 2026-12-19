@@ -1,0 +1,42 @@
+---
+source: docs/intro.md
+fileType: markdown
+---
+// Labels, dropped text, an attribute and transformed text
+> # Totals
+#   ^^^^^^ text.heading.h1
+>
+> Run `npm start` and say caf&eacute;
+# ^^^^ text
+#      ^^^^^^^^^ code.inline
+#                ^^^^^^^^^^^^^^^^^^^^ \
+=                 and say café
+> twice. See the [guide](install.md).
+# ^^^^^^^^^^^^^^^ text
+#                 ^^^^^ text.link.text
+#                        ^^^^^^^^^^ url
+#                                   ^ text
+>
+> ```ts
+> let a = 1;
+# ^^^^^^^^^^ code.block.content.ts
+#            language: typescript
+> ```
+
+---
+source: docs/links.md
+---
+// The mask
+> Two [guide](install.md)s say café.
+#     -     --          -  ---------
+#      ^^^^^ text
+
+// A long line and a long label
+> Spell checking reads every
+|  comment and string in each
+#  ^^^^^^^
+#  text.paragraph.list.item.blockquote.emphasis.\
+#    strong
+|  file.
+
+// cspell:ignore eacute

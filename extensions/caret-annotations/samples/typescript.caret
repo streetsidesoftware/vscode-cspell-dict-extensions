@@ -1,0 +1,27 @@
+// Line numbers, and lines left out
+    @@ 4 lines @@
+  5 > function total(values) {
+  6 >   // running total
+    #   ^^^^^^^^^^^^^^^^ comment.line.double-slash.ts
+  7 >   let sum = 0;
+    @@ 12 lines @@
+
+// A repeated source line
+> export const total = price * count;
+# ^^^^^^ keyword.export
+#        ^^^^^ storage.type
+#              ^^^^^ variable.constant
+^ export const total = price * count;
+#                    ^ operator.assignment
+#                      ^^^^^ variable.read
+#                            ^ operator.arithmetic
+^ export const total = price * count;
+#                              ^^^^^ variable.read
+
+// A string, changed by the parser
+> let s = 'caf&eacute;';
+#         -^^^^^^^^^^^- string
+#                       quote: single
+=          café
+
+// cspell:ignore eacute

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Caret Annotations",
+  "scopeName": "text.caret",
+  "fileTypes": ["caret"],
+  "patterns": [
+    { "include": "#front-matter" },
+    { "include": "#comment" },
+    { "include": "#omitted-lines" },
+    { "include": "#source" },
+    { "include": "#annotation" },
+    { "include": "#transformed-text" }
+  ],
+  "repository": {
+    "front-matter": {
+      "comment": "The text can be in any notation, so it's left plain",
+      "begin": "^---\\s*$",
+      "end": "^---\\s*$",
+      "beginCaptures": { "0": { "name": "punctuation.definition.front-matter.begin.caret" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.front-matter.end.caret" } }
+    },
+    "comment": {
+      "match": "^\\s*(//.*)$",
+      "captures": { "1": { "name": "comment.line.double-slash.caret" } }
+    },
+    "omitted-lines": {
+      "match": "^\\s*(@@ .* @@)\\s*$",
+      "captures": { "1": { "name": "meta.diff.range.caret" } }
+    },
+    "source": {
+      "comment": "A source line, the rest of a long one, or a repeated one. A line number can be in front of it",
+      "match": "^\\s*(?:(\\d+)\\s+)?([>|^])(?=\\s|$)",
+      "captures": {
+        "1": { "name": "constant.numeric.line-number.caret" },
+        "2": { "name": "punctuation.definition.source.caret" }
+      }
+    },
+    "annotation": {
+      "begin": "^\\s*(#)(?=\\s|$)",
+      "end": "$",
+      "beginCaptures": { "1": { "name": "punctuation.definition.annotation.caret" } },
+      "patterns": [
+        { "include": "#mask" },
+        { "include": "#marks" },
+        { "include": "#attribute" },
+        { "include": "#continuation" },
+        { "include": "#label" }
+      ]
+    },
+    "mask": {
+      "comment": "Text that no annotation uses. It's the only row with several groups of marks",
+      "match": "\\G\\s+(-[-\\s]*)$",
+      "captures": { "1": { "name": "keyword.operator.marks.caret" } }
+    },
+    "marks": {
+      "match": "\\G\\s+([-^]+)(?=\\s|$)",
+      "captures": { "1": { "name": "keyword.operator.marks.caret" } }
+    },
+    "attribute": {
+      "comment": "Only on a row without marks",
+      "match": "\\G\\s+(\\S.*?)(:)(?:\\s+(.*))?$",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.caret" },
+        "2": { "name": "punctuation.separator.key-value.caret" },
+        "3": { "name": "string.unquoted.caret" }
+      }
+    },
+    "continuation": {
+      "match": "\\\\$",
+      "name": "keyword.operator.continuation.caret"
+    },
+    "label": {
+      "match": "\\S+?(?=\\\\$|\\s|$)",
+      "name": "entity.name.tag.caret"
+    },
+    "transformed-text": {
+      "match": "^\\s*(=)(?:\\s+(.*))?$",
+      "captures": {
+        "1": { "name": "punctuation.definition.transformed-text.caret" },
+        "2": { "name": "markup.inserted.caret" }
+      }
+    }
+  }
+}

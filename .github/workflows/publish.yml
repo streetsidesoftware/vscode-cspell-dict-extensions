@@ -80,6 +80,7 @@ on:
   push:
     tags:
       - "avro@*"
+      - "caret-annotations@*"
       - "code-spell-checker-*@*"
       - "hunspell@*"
       - "timestamp-hover@*"
