@@ -16,30 +16,30 @@
       "comment": "The text can be in any notation, so it's left plain",
       "begin": "^---\\s*$",
       "end": "^---\\s*$",
-      "beginCaptures": { "0": { "name": "punctuation.definition.tag.front-matter.begin.caret" } },
-      "endCaptures": { "0": { "name": "punctuation.definition.tag.front-matter.end.caret" } }
+      "beginCaptures": { "0": { "name": "comment.prefix.front-matter.begin.caret" } },
+      "endCaptures": { "0": { "name": "comment.prefix.front-matter.end.caret" } }
     },
     "comment": {
       "match": "^\\s*(//.*)$",
       "captures": { "1": { "name": "comment.line.double-slash.caret" } }
     },
     "omitted-lines": {
-      "comment": "Two scopes. A theme without a color for the second one uses its color for the first",
       "match": "^\\s*(@@ .* @@)\\s*$",
-      "captures": { "1": { "name": "meta.diff.range.caret punctuation.definition.tag.omitted-lines.caret" } }
+      "captures": { "1": { "name": "comment.line.omitted-lines.caret" } }
     },
     "source": {
       "comment": "A source line, the rest of a long one, or a repeated one. A line number can be in front of it",
       "match": "^\\s*(?:(\\d+)\\s+)?([>|^])(?=\\s|$)",
       "captures": {
         "1": { "name": "constant.numeric.line-number.caret" },
-        "2": { "name": "punctuation.definition.tag.source.caret" }
+        "2": { "name": "comment.prefix.source.caret" }
       }
     },
     "annotation": {
+      "comment": "The prefixes and the `-` marks are `comment`, so that themes mute them",
       "begin": "^\\s*(#)(?=\\s|$)",
       "end": "$",
-      "beginCaptures": { "1": { "name": "punctuation.definition.tag.annotation.caret" } },
+      "beginCaptures": { "1": { "name": "comment.prefix.annotation.caret" } },
       "patterns": [
         { "include": "#mask" },
         { "include": "#marks" },
@@ -51,17 +51,23 @@
     "mask": {
       "comment": "Text that no annotation uses. It's the only row with several groups of marks",
       "match": "\\G\\s+(-[-\\s]*)$",
-      "captures": { "1": { "name": "keyword.control.marks.caret" } }
+      "captures": { "1": { "patterns": [{ "include": "#mark" }] } }
     },
     "marks": {
       "match": "\\G\\s+([-^]+)(?=\\s|$)",
-      "captures": { "1": { "name": "keyword.control.marks.caret" } }
+      "captures": { "1": { "patterns": [{ "include": "#mark" }] } }
+    },
+    "mark": {
+      "patterns": [
+        { "match": "\\^+", "name": "keyword.control.marks.caret" },
+        { "match": "-+", "name": "comment.marks.dropped.caret" }
+      ]
     },
     "attribute": {
       "comment": "Only on a row without marks",
       "match": "\\G\\s+(\\S.*?)(:)(?:\\s+(.*))?$",
       "captures": {
-        "1": { "name": "entity.other.attribute-name.caret" },
+        "1": { "name": "variable.parameter.attribute-name.caret" },
         "2": { "name": "punctuation.separator.key-value.caret" },
         "3": { "name": "string.unquoted.caret" }
       }
@@ -72,12 +78,12 @@
     },
     "label": {
       "match": "\\S+?(?=\\\\$|\\s|$)",
-      "name": "entity.name.tag.caret"
+      "name": "entity.name.type.label.caret"
     },
     "transformed-text": {
       "match": "^\\s*(=)(?:\\s+(.*))?$",
       "captures": {
-        "1": { "name": "punctuation.definition.tag.transformed-text.caret" },
+        "1": { "name": "comment.prefix.transformed-text.caret" },
         "2": { "name": "markup.inserted.caret" }
       }
     }
