@@ -83,8 +83,8 @@ generator README lists them.
     dictionary's file types, such as `.clj` for Clojure. One file is enough. Add more only when a file type needs its
     own sample, such as `.c` and `.cpp`. Pass each with `--sample-file <file>`, a relative path from the repository
     root, or an absolute path. It can't be combined with `--sample-title`.
-- **License:** leave the default, `GPL-3.0-or-later`, and never pass `--license`. If the user asks for another license,
-  say that the extension is created with the default, and that they change it themselves.
+- **License:** the generator uses `GPL-3.0-or-later`. If the user asks for another license, such as MIT, pass it with
+  `--license <spdx>`. The generator then leaves out the `LICENSE` file, so add one with that license's text.
 
 ### 5. Run the generator
 
