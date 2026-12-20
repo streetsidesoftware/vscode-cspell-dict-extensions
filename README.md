@@ -81,6 +81,8 @@ See Also:
 ### Other
 
 - [avro-idl](extensions/avro#readme) - Avro IDL Syntax Highlighting
+- [Caret Annotations](extensions/caret-annotations#readme) - Syntax highlighting for .caret files, which show the output
+  of parsers, grammars and colorizers
 - [hunspell](extensions/hunspell-syntax#readme) - Hunspell Syntax Highlighting support
 - [Timestamp Hover](extensions/timestamp-hover#readme) - Display the date and time of a timestamp.
 
@@ -215,6 +217,8 @@ See Also:
 ### Other
 
 - [avro-idl](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.avro) - Avro IDL Syntax Highlighting
+- [Caret Annotations](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.caret-annotations) - Syntax
+  highlighting for .caret files, which show the output of parsers, grammars and colorizers
 - [hunspell](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.hunspell) - Hunspell Syntax
   Highlighting support
 - [Timestamp Hover](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.timestamp-hover) - Display

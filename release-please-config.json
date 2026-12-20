@@ -132,6 +132,10 @@
             "component": "code-spell-checker-canadian-english",
             "releaseType": "node"
         },
+        "extensions/caret-annotations": {
+            "component": "caret-annotations",
+            "releaseType": "node"
+        },
         "extensions/catalan": {
             "component": "code-spell-checker-catalan",
             "releaseType": "node"

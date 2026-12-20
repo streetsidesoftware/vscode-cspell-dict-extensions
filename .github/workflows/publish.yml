@@ -30,6 +30,7 @@ on:
           - extensions/british-english-ise
           - extensions/bulgarian
           - extensions/canadian-english
+          - extensions/caret-annotations
           - extensions/catalan
           - extensions/croatian
           - extensions/cspell-bundled-dictionaries
