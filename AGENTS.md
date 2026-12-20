@@ -39,7 +39,7 @@ npm run test:cspell    # spell check samples/ with the extension's dictionaries
 npm run test:vscode    # VS Code integration test; downloads VS Code into .vscode-test/ the first time
 ```
 
-Tooling packages (`scripts/`, `extension-runtime/`, `extension-tools/`) run `npm test` in their own directory.
+Tooling packages (`scripts/`, `extension-tools/`) run `npm test` in their own directory.
 
 Before finishing a change outside `extensions/`, run `npm run lint`, `npm run check-types` and `npm run lint:code` at
 the root, as CI does, and `npm run prettier:lint`. For each extension you created or changed, run
