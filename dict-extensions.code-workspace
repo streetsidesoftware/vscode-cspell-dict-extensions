@@ -49,6 +49,9 @@
             "path": "extensions/canadian-english"
         },
         {
+            "path": "extensions/caret-annotations"
+        },
+        {
             "path": "extensions/catalan"
         },
         {
