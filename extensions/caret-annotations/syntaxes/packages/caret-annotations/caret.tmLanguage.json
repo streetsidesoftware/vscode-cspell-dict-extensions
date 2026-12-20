@@ -24,8 +24,9 @@
       "captures": { "1": { "name": "comment.line.double-slash.caret" } }
     },
     "omitted-lines": {
+      "comment": "Two scopes. A theme without a color for the second one uses its color for the first",
       "match": "^\\s*(@@ .* @@)\\s*$",
-      "captures": { "1": { "name": "meta.diff.range.caret" } }
+      "captures": { "1": { "name": "meta.diff.range.caret punctuation.definition.tag.omitted-lines.caret" } }
     },
     "source": {
       "comment": "A source line, the rest of a long one, or a repeated one. A line number can be in front of it",
