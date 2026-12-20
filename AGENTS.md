@@ -69,8 +69,8 @@ npm run create:extension -- <name> --package <@cspell/package> --yes   # create 
 grammar, `timestamp-hover` for code. Add a grammar that comes from another repository to `.prettierignore`.
 
 **License:** an extension includes its packages unchanged, and each keeps its own license. The extension's license
-covers its own code (see [Files you edit](docs/extension-anatomy.md#files-you-edit)). Create a new extension with the
-default, `GPL-3.0-or-later`. If the user wants another license, they change it themselves.
+covers its own code (see [Files you edit](docs/extension-anatomy.md#files-you-edit)). Extensions can have different
+licenses, such as GPL or MIT. The generator uses `GPL-3.0-or-later` unless you pass `--license`.
 
 ## Change an extension
 
