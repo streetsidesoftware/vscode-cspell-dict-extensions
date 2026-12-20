@@ -44,6 +44,7 @@ You need:
 - [Creating an extension](./docs/guides/new-extension.md): a new extension for a published dictionary or parser.
 - [Anatomy of an extension](./docs/extension-anatomy.md): which files an extension holds, and which are generated from
   shared code.
+- [Changing the tooling](./docs/tooling.md): the packages behind the extensions, and their checks.
 - [Releasing](./docs/releasing.md): release-please, pre-release mode and publishing. For maintainers.
 - [Writing docs](./docs/style.md): where docs go, and who each one is for.
 
