@@ -1,7 +1,7 @@
 {
   "name": "caret-annotations",
   "displayName": "Caret Annotations",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Syntax highlighting for .caret files, which show the output of parsers, grammars and colorizers",
   "categories": [
