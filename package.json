@@ -59,7 +59,7 @@
     "@tsconfig/node24": "^24.0.6",
     "@types/node": "^24.19.5",
     "@types/vscode": "1.125.0",
-    "@vscode/test-electron": "^3.1.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "cspell": "^10.7.0",
     "inject-markdown": "^6.4.0",
