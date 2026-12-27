@@ -49,9 +49,9 @@
     "@vscode/vsce-sign": false
   },
   "devDependencies": {
-    "@lerna-lite/cli": "^5.9.2",
-    "@lerna-lite/exec": "^5.9.2",
-    "@lerna-lite/run": "^5.9.2",
+    "@lerna-lite/cli": "^5.10.0",
+    "@lerna-lite/exec": "^5.10.0",
+    "@lerna-lite/run": "^5.10.0",
     "@streetsidesoftware/copy-github-files": "^2.0.0",
     "@streetsidesoftware/markdown-toolkit": "^2.2.3",
     "@streetsidesoftware/test-each": "^1.2.0",
@@ -65,14 +65,14 @@
     "inject-markdown": "^6.4.0",
     "npm-check-updates": "^23.1.1",
     "ovsx": "^1.5.0",
-    "oxlint": "^1.98.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^3.10.3",
     "scripts": "file:scripts",
     "test-extensions": "file:test-runner",
     "ts-json-schema-generator": "^2.10.0",
-    "tsdown": "^0.23.10",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.12",
+    "typescript": "^7.1.2",
     "yaml": "^2.9.1"
   }
 }
