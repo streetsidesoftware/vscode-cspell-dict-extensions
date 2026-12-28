@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-    "name": "hunspell",
+    "name": "Hunspell Affix",
     "patterns": [{ "include": "#commands" }, { "include": "#comments" }, { "include": "#keywords" }],
     "repository": {
         "comments": {
@@ -15,8 +15,8 @@
             "patterns": [
                 {
                     "name": "keyword",
-                    "comment": "Flags",
-                    "match": "^\\s*(CHECKCOMPOUNDTRIPLE|SIMPLIFIEDTRIPLE|CHECKCOMPOUNDREP|FULLSTRIP|NOSPLITSUGS|MAXCPDSUGS|ONLYMAXDIFF|MAXDIFF|WARN|FORCEUCASE|FORBIDDENWORD|NOSUGGEST|COMPOUNDRULE|CHECKCOMPOUNDCASE|CHECKCOMPOUNDDUP)\\b"
+                    "comment": "Options without a value. Some options with a value are listed too, so they are highlighted before the value is typed",
+                    "match": "^\\s*(CHECKCOMPOUNDCASE|CHECKCOMPOUNDDUP|CHECKCOMPOUNDREP|CHECKCOMPOUNDTRIPLE|CHECKNUM|CHECKSHARPS|COMPLEXPREFIXES|COMPOUNDMORESUFFIXES|COMPOUNDRULE|FORBIDDENWORD|FORBIDWARN|FORCEUCASE|FULLSTRIP|MAXCPDSUGS|MAXDIFF|NOSPLITSUGS|NOSUGGEST|ONLYMAXDIFF|SIMPLIFIEDTRIPLE|SUGSWITHDOTS|WARN)\\b"
                 }
             ]
         },
@@ -31,24 +31,26 @@
                 { "include": "#flag-variable" },
                 { "include": "#flag-number" },
                 { "include": "#flag-string" },
+                { "include": "#COMPOUNDSYLLABLE" },
+                { "include": "#VERSION" },
                 { "include": "#CHECKCOMPOUNDPATTERN" }
             ]
         },
         "command-string-string": {
             "patterns": [
                 {
-                    "match": "^\\s*(REP|ICONV|OCONV)\\s+(\\S+)\\s+(\\S+)",
+                    "match": "^\\s*(REP|ICONV|OCONV|PHONE)\\s+(\\d+)(?=\\s*$|\\s+#)",
+                    "captures": {
+                        "1": { "name": "keyword" },
+                        "2": { "name": "constant.numeric" }
+                    }
+                },
+                {
+                    "match": "^\\s*(REP|ICONV|OCONV|PHONE)\\s+(\\S+)\\s+(\\S+)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "string" },
                         "3": { "name": "string" }
-                    }
-                },
-                {
-                    "match": "^\\s*(REP|ICONV|OCONV)\\s+(\\d+)\\b",
-                    "captures": {
-                        "1": { "name": "keyword" },
-                        "2": { "name": "constant.numeric" }
                     }
                 }
             ]
@@ -56,7 +58,7 @@
         "command-string": {
             "patterns": [
                 {
-                    "match": "^\\s*(MAP)\\s+(\\d+)\\b",
+                    "match": "^\\s*(MAP)\\s+(\\d+)(?!\\S)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.numeric" }
@@ -74,14 +76,14 @@
         "command-regex": {
             "patterns": [
                 {
-                    "match": "^\\s*(BREAK)\\s+(\\d+)\\b",
+                    "match": "^\\s*(BREAK|COMPOUNDRULE)\\s+(\\d+)(?!\\S)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.numeric" }
                     }
                 },
                 {
-                    "match": "^\\s*(BREAK)\\s+(\\S+)",
+                    "match": "^\\s*(BREAK|COMPOUNDRULE)\\s+(\\S+)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.regexp" }
@@ -92,7 +94,7 @@
         "command-variable": {
             "patterns": [
                 {
-                    "match": "^\\s*(AF)\\s+(\\d+)\\b",
+                    "match": "^\\s*(AF)\\s+(\\d+)(?!\\S)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.numeric" }
@@ -110,7 +112,7 @@
         "flag-variable": {
             "patterns": [
                 {
-                    "match": "^\\s*(COMPOUNDBEGIN|COMPOUNDMIDDLE|COMPOUNDEND|COMPOUNDPERMITFLAG|ONLYINCOMPOUND|COMPOUNDFLAG|COMPOUNDFORBIDFLAG|SUBSTANDARD|WARN|KEEPCASE|FORBIDDENWORD|NOSUGGEST|NEEDAFFIX|CIRCUMFIX)\\s+(\\S+)",
+                    "match": "^\\s*(CIRCUMFIX|COMPOUNDBEGIN|COMPOUNDEND|COMPOUNDFLAG|COMPOUNDFORBIDFLAG|COMPOUNDMIDDLE|COMPOUNDPERMITFLAG|COMPOUNDROOT|FORBIDDENWORD|FORCEUCASE|KEEPCASE|LEMMA_PRESENT|NEEDAFFIX|NONGRAMSUGGEST|NOSUGGEST|ONLYINCOMPOUND|PSEUDOROOT|SUBSTANDARD|SYLLABLENUM|WARN)\\s+(\\S+)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "variable" }
@@ -121,7 +123,7 @@
         "flag-number": {
             "patterns": [
                 {
-                    "match": "^\\s*(COMPOUNDMIN|MAXNGRAMSUGS|COMPOUNDWORDMAX)\\s+(\\d+)",
+                    "match": "^\\s*(COMPOUNDMIN|COMPOUNDWORDMAX|MAXCPDSUGS|MAXDIFF|MAXNGRAMSUGS)\\s+(\\d+)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.numeric" }
@@ -140,11 +142,34 @@
                 }
             ]
         },
-
+        "COMPOUNDSYLLABLE": {
+            "patterns": [
+                {
+                    "match": "^\\s*(COMPOUNDSYLLABLE)\\s+(\\d+)(?:\\s+([^\\s#]\\S*))?",
+                    "captures": {
+                        "1": { "name": "keyword" },
+                        "2": { "name": "constant.numeric" },
+                        "3": { "name": "string" }
+                    }
+                }
+            ]
+        },
+        "VERSION": {
+            "patterns": [
+                {
+                    "comment": "The version is the rest of the line, including any #",
+                    "match": "^\\s*(VERSION)\\s+(.+)",
+                    "captures": {
+                        "1": { "name": "keyword" },
+                        "2": { "name": "string" }
+                    }
+                }
+            ]
+        },
         "FX": {
             "patterns": [
                 {
-                    "match": "^\\s*(SFX|PFX)\\s+(\\S+)\\s+(Y|N)\\s+(\\d+)\\b",
+                    "match": "^\\s*(SFX|PFX)\\s+(\\S+)\\s+(Y|N)\\s+(\\d+)(?!\\S)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "variable" },
@@ -153,13 +178,15 @@
                     }
                 },
                 {
-                    "match": "^\\s*(SFX|PFX)\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)(?:\\s+(\\S+))?",
+                    "match": "^\\s*(SFX|PFX)\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)(?:\\s+(\\S+)(?:\\s+(\\d+)(?!\\S)|((?:(?!\\s#)[^\\n])*)))?",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "variable" },
                         "3": { "name": "string" },
                         "4": { "patterns": [{ "include": "#sub" }] },
-                        "5": { "name": "constant.regexp" }
+                        "5": { "name": "constant.regexp" },
+                        "6": { "name": "constant.numeric" },
+                        "7": { "patterns": [{ "include": "#AM-POS" }] }
                     }
                 }
             ]
@@ -167,18 +194,19 @@
         "CHECKCOMPOUNDPATTERN": {
             "patterns": [
                 {
-                    "match": "^\\s*(CHECKCOMPOUNDPATTERN)\\s+(\\d+)\\b",
+                    "match": "^\\s*(CHECKCOMPOUNDPATTERN)\\s+(\\d+)(?=\\s*$|\\s+#)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.numeric" }
                     }
                 },
                 {
-                    "match": "^\\s*(CHECKCOMPOUNDPATTERN)\\s+(\\S+)\\s+(\\S+)",
+                    "match": "^\\s*(CHECKCOMPOUNDPATTERN)\\s+(\\S+)\\s+(\\S+)(?:\\s+([^\\s#]\\S*))?",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "patterns": [{ "include": "#sub" }] },
-                        "3": { "patterns": [{ "include": "#sub" }] }
+                        "3": { "patterns": [{ "include": "#sub" }] },
+                        "4": { "name": "string" }
                     }
                 }
             ]
@@ -186,14 +214,14 @@
         "AM": {
             "patterns": [
                 {
-                    "match": "^\\s*(AM)\\s+(\\d+)\\b",
+                    "match": "^\\s*(AM)\\s+(\\d+)(?!\\S)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "name": "constant.numeric" }
                     }
                 },
                 {
-                    "match": "^\\s*(AM)\\s+([^#]+)",
+                    "match": "^\\s*(AM)\\s+([^\\s#](?:(?!\\s#)[^\\n])*)",
                     "captures": {
                         "1": { "name": "keyword" },
                         "2": { "patterns": [{ "include": "#AM-POS" }] }
@@ -204,12 +232,11 @@
         "AM-POS": {
             "patterns": [
                 {
-                    "match": "\\s*([^\\s:]+)([:])(\\S+)([^#]+)?",
+                    "match": "([^\\s:]+)(:)(\\S+)",
                     "captures": {
                         "1": { "name": "keyword.control" },
                         "2": { "name": "keyword.operator" },
-                        "3": { "name": "string" },
-                        "4": { "patterns": [{ "include": "#AM-POS" }] }
+                        "3": { "name": "string" }
                     }
                 }
             ]

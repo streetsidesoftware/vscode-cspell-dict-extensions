@@ -7,13 +7,15 @@
 		{"include": "#comments"},
 		{"include": "#decorators"},
 		{"include": "#protocol"},
+		{"include": "#namespace"},
+		{"include": "#main_schema"},
 		{"include": "#contents"}
 	],
 	"repository": {
 		"protocol": {
 			"patterns": [
 				{
-					"begin": "\\b(protocol)\\s+(\\w+)\\s*{",
+					"begin": "\\b(protocol)\\s+`?(\\w+(?:`?[-.]`?\\w+)*)`?\\s*{",
 					"end": "}",
 					"beginCaptures": {
 						"1": {"name": "keyword.struct.avro"},
@@ -23,6 +25,26 @@
 						{"include": "#contents"}
 					]
 				}
+			]
+		},
+		"namespace": {
+			"match": "\\b(namespace)\\s+`?(\\w+(?:`?[-.]`?\\w+)*)`?\\s*(?=;)",
+			"captures": {
+				"1": {"name": "keyword.avro"},
+				"2": {"name": "entity.name.type.namespace.avro"}
+			}
+		},
+		"main_schema": {
+			"begin": "\\b(schema)(?=\\s)(?!\\s+(?!decimal\\b)`?\\w+(?:`?[-.]`?\\w+)*`?\\s*\\()",
+			"end": "(?=;)",
+			"beginCaptures": {
+				"1": {"name": "keyword.avro"}
+			},
+			"patterns": [
+				{"include": "#comments"},
+				{"include": "#decorators"},
+				{"include": "#types"},
+				{"include": "#declared_type"}
 			]
 		},
 		"contents": {
@@ -36,6 +58,7 @@
 				{"include": "#union"},
 				{"include": "#fixed"},
 				{"include": "#function"},
+				{"include": "#uppercase_return_type"},
 				{"include": "#keywords"},
 				{"include": "#strings"},
 				{"include": "#collections"},
@@ -69,7 +92,7 @@
 			"patterns": [
 				{
 					"name": "meta.decorator",
-					"begin": "(@[-\\w]+)\\s*\\(",
+					"begin": "(@`?\\w+(?:`?[-.]`?\\w+)*`?)\\s*\\(",
 					"end": "\\)",
 					"beginCaptures": {
 						"1": {
@@ -77,11 +100,11 @@
 							"patterns": [
 								{
 									"name": "keyword.control.avro",
-									"match": "@(aliases|namespace|order)"
+									"match": "@(aliases|namespace|order)(?![-.\\w])"
 								},
 								{
 									"name":"entity.name.tag.avro",
-									"match": "@[-\\w]+"
+									"match": "@`?\\w+(?:`?[-.]`?\\w+)*`?"
 								}
 							]
 						}
@@ -95,11 +118,11 @@
 			"patterns": [
 				{
 					"name": "keyword.struct.avro",
-					"match": "\\b(protocol|record)\\b"
+					"match": "\\b(protocol|record)\\b(?![-.`])"
 				},
 				{
 					"name": "keyword.other.avro",
-					"match": "\\b(oneway)\\b"
+					"match": "\\b(oneway)\\b(?![-.`])"
 				},
 				{
 					"name": "keyword.control.avro",
@@ -108,7 +131,7 @@
 				{ "include": "#types" },
 				{
 					"name":"constant.language.avro",
-					"match": "\\b(true|false|null)\\b"
+					"match": "\\b(true|false|null)\\b(?![-.`])"
 				},
 				{
 					"name":"constant.language.avro",
@@ -120,7 +143,7 @@
 			"patterns": [
 				{
 					"name":"constant.language.avro",
-					"match": "\\b(true|false|null)\\b"
+					"match": "\\b(true|false|null)\\b(?![-.`])"
 				},
 				{
 					"name":"constant.language.avro",
@@ -128,26 +151,35 @@
 				},
 				{
 					"name":"constant.numeric.avro",
-					"match": "\\b-?[0-9]+(\\.[0-9]*)?\\b"
+					"match": "[-+]?(?:\\b0[xX](?:[0-9a-fA-F]+\\.?[0-9a-fA-F]*|\\.[0-9a-fA-F]+)(?:[pP][-+]?[0-9]+)?[lLfFdD]?|(?:\\b[0-9]+(?:\\.[0-9]*)?|\\B\\.[0-9]+)(?:[eE][-+]?[0-9]+)?[lLfFdD]?|\\b(?:NaN|Infinity))(?!\\w)"
 				}
+			]
+		},
+		"integer": {
+			"name": "constant.numeric.avro",
+			"match": "\\b(?:0[xX][0-9a-fA-F]+|[0-9]+)[lL]?\\b"
+		},
+		"composite_types": {
+			"patterns": [
+				{"include": "#union"},
+				{"include": "#decimal"},
+				{"include": "#collections"}
 			]
 		},
 		"types": {
 			"patterns": [
-				{"include": "#union"},
-				{"include": "#decimal"},
-				{"include": "#collections"},
+				{"include": "#composite_types"},
 				{
 					"name": "support.type.primitive.avro",
-					"match": "\\b(int|long|string|boolean|float|double|null|bytes)\\b"
+					"match": "\\b(int|long|string|boolean|float|double|null|bytes)\\b(?![-.`])"
 				},
 				{
 					"name": "support.type.logical.avro",
-					"match": "\\b(date|time_ms|timestamp_ms|uuid)\\b"
+					"match": "\\b(date|time_ms|timestamp_ms|local_timestamp_ms|uuid)\\b(?![-.`])"
 				},
 				{
 					"name": "support.type.primitive.avro",
-					"match": "\\b(uint|void)\\b"
+					"match": "\\b(uint|void)\\b(?![-.`])"
 				}
 			]
 		},
@@ -163,7 +195,7 @@
 			]
 		},
 		"fixed": {
-			"match": "\\b(fixed)\\b([^(]+)\\(([^)]+)\\)",
+			"match": "\\b(fixed)\\b(?![-.`])([^(]+)\\(([^)]+)\\)",
 			"captures": {
 				"1": {"name": "support.type.logical.avro"},
 				"2": {
@@ -172,7 +204,7 @@
 						{"include": "#comments"},
 						{"include": "#decorators"},
 						{
-							"match": "\\w+",
+							"match": "\\w+(?:`?[-.]`?\\w+)*",
 							"name": "entity.name.type.avro"
 						}
 					]
@@ -181,34 +213,20 @@
 					"name": "meta.fixed.length",
 					"patterns":[
 						{"include": "#comments"},
-						{
-							"name":"constant.numeric.avro",
-							"match": "\\b[0-9]+\\b"
-						}
+						{"include": "#integer"}
 					]
 				}
 			}
 		},
 		"decimal": {
-			"match": "\\b(decimal)\\s*\\(([^)]+)\\)([^;]*)",
+			"match": "\\b(decimal)\\s*\\(([^)]+)\\)",
 			"captures": {
 				"1": {"name": "support.type.logical.avro" },
 				"2": {
 					"name": "meta.decimal.length",
 					"patterns":[
 						{"include": "#comments"},
-						{
-							"name":"constant.numeric.avro",
-							"match": "\\b[0-9]+\\b"
-						}
-					]
-				},
-				"3": {
-					"name": "meta.decimal.avro",
-					"patterns": [
-						{"include": "#comments"},
-						{"include": "#decorators"},
-						{"include": "#variable"}
+						{"include": "#integer"}
 					]
 				}
 			}
@@ -228,7 +246,7 @@
 		"declaration": {
 			"patterns": [
 				{
-					"begin": "\\b(enum)\\s+(\\w+)\\s*{",
+					"begin": "\\b(enum)\\s+`?(\\w+(?:`?[-.]`?\\w+)*)`?\\s*{",
 					"end": "}",
 					"beginCaptures": {
 						"1": { "name": "keyword.struct.enum.avro" },
@@ -249,7 +267,7 @@
 		"record": {
 			"patterns": [
 				{
-					"begin": "\\b(record)\\s+(\\w+)\\s*{",
+					"begin": "\\b(record)\\s+`?(\\w+(?:`?[-.]`?\\w+)*)`?\\s*{",
 					"end": "}",
 					"beginCaptures": {
 						"1": { "name": "keyword.struct.record.avro" },
@@ -266,7 +284,7 @@
 		"error": {
 			"patterns": [
 				{
-					"begin": "\\b(error)\\s+(\\w*)\\s*{",
+					"begin": "\\b(error)\\s+`?((?:\\w+(?:`?[-.]`?\\w+)*)?)`?\\s*{",
 					"end": "}",
 					"beginCaptures": {
 						"1": { "name": "keyword.struct.error.avro" },
@@ -289,38 +307,62 @@
 				"3": { "name": "variable.name.escape.avro" }
 			}
 		},
-		"field_default_value": {
+		"default_value": {
 			"name": "meta.default.avro",
 			"begin": "=",
-			"end": "(?=;)",
+			"end": "(?=[,;)])",
 			"patterns": [
 				{"include": "#strings"},
 				{"include": "#object"},
 				{"include": "#constants"}
 			]
 		},
-		"field_user_type_entry": {
-			"name": "meta.field.user.avro",
-			"begin": "\\b\\w+",
-			"beginCaptures": { "0": { "name": "entity.name.type.avro"}},
-			"end": "(?=;)",
+		"after_type": {
 			"patterns": [
 				{"include": "#decorators"},
 				{"include": "#variable"},
 				{"include": "#comments"},
-				{"include": "#field_default_value"}
+				{"include": "#default_value"}
+			]
+		},
+		"field_user_type_entry": {
+			"name": "meta.field.user.avro",
+			"begin": "\\b\\w+(?:`?[-.]`?\\w+)*",
+			"beginCaptures": { "0": { "name": "entity.name.type.avro"}},
+			"end": "(?=;)",
+			"patterns": [
+				{"include": "#after_type"}
 			]
 		},
 		"field_base_type_entry": {
 			"name": "meta.field.base.avro",
-			"begin": "(?=(?:map|array|union|int|long|string|boolean|float|double|null|bytes|decimal|date|time_ms|timestamp_ms))",
+			"begin": "\\b(?:int|long|string|boolean|float|double|null|bytes|date|time_ms|timestamp_ms|local_timestamp_ms|uuid)\\b(?![-.`])",
+			"beginCaptures": { "0": { "patterns": [{"include": "#types"}]}},
 			"end": "(?=;)",
 			"patterns": [
-				{"include": "#types"},
-				{"include": "#decorators"},
-				{"include": "#variable"},
-				{"include": "#comments"},
-				{"include": "#field_default_value"}
+				{"include": "#after_type"}
+			]
+		},
+		"field_composite_type_entry": {
+			"name": "meta.field.base.avro",
+			"begin": "(?=\\b(?:(?:array|map)\\s*<|union\\s*{|decimal\\s*\\())",
+			"end": "(?=;)",
+			"patterns": [
+				{"include": "#composite_types"},
+				{"include": "#after_type"}
+			]
+		},
+		"field_fixed_type_entry": {
+			"name": "meta.field.base.avro",
+			"begin": "\\bfixed\\b(?![-.`])(?=[^(;]+\\()",
+			"beginCaptures": { "0": { "name": "support.type.logical.avro"}},
+			"end": "(?=;)",
+			"patterns": [
+				{
+					"match": "\\(([^)]+)\\)",
+					"captures": { "1": { "patterns": [{"include": "#comments"}, {"include": "#integer"}]}}
+				},
+				{"include": "#after_type"}
 			]
 		},
 		"field": {
@@ -330,6 +372,8 @@
 			"patterns": [
 				{"include": "#decorators"},
 				{"include": "#field_base_type_entry"},
+				{"include": "#field_composite_type_entry"},
+				{"include": "#field_fixed_type_entry"},
 				{"include": "#field_user_type_entry"}
 			]
 		},
@@ -352,7 +396,11 @@
 		},
 		"declared_type": {
 			"name": "entity.name.type",
-			"match": "\\w+"
+			"match": "\\w+(?:`?[-.]`?\\w+)*"
+		},
+		"uppercase_return_type": {
+			"name": "entity.name.type",
+			"match": "\\b[A-Z][A-Z0-9_]*\\b(?:`?[-.]`?\\w+)*(?=`?\\??\\s+`?\\w+(?:`?[-.]`?\\w+)*`?\\s*\\()"
 		},
 		"collections": {
 			"name": "meta.collection",
@@ -375,7 +423,7 @@
 		},
 		"throws": {
 			"name": "meta.throws",
-			"begin": "\\bthrows\\b",
+			"begin": "\\bthrows\\b(?![-.`])",
 			"beginCaptures": {
 				"0": {"name": "keyword.control.avro"}
 			},
@@ -384,18 +432,8 @@
 				{"include": "#comments"},
 				{
 					"name": "entity.name.type.avro",
-					"match": "\\b\\w+\\b"
+					"match": "\\b\\w+(?:`?[-.]`?\\w+)*"
 				}
-			]
-		},
-		"function_param_default_value": {
-			"name": "meta.default.avro",
-			"begin": "=",
-			"end": "(?=[,)])",
-			"patterns": [
-				{"include": "#strings"},
-				{"include": "#object"},
-				{"include": "#constants"}
 			]
 		},
 		"function_param": {
@@ -404,7 +442,15 @@
 			"end": ",|(?=\\))",
 			"patterns": [
 				{
-					"begin": "\\w+",
+					"begin": "(?=\\b(?:(?:array|map)\\s*<|union\\s*{|decimal\\s*\\())",
+					"end": ",|(?=\\))",
+					"patterns": [
+						{"include": "#composite_types"},
+						{"include": "#after_type"}
+					]
+				},
+				{
+					"begin": "\\w+(?:`?[-.]`?\\w+)*",
 					"beginCaptures": {
 						"0": {
 							"name": "meta.function.param.type",
@@ -416,11 +462,8 @@
 					},
 					"end": ",|(?=\\))",
 					"patterns": [
-						{"include": "#decorators"},
-						{"include": "#variable"},
-						{"include": "#comments"},
-						{"include": "#function_param_default_value"}
-							]
+						{"include": "#after_type"}
+					]
 				},
 				{"include": "#comments"},
 				{"include": "#decorators"}
@@ -428,7 +471,7 @@
 		},
 		"function": {
 			"name": "meta.function",
-			"begin": "\\b([\\w`]+)\\s*\\(",
+			"begin": "\\b(?!decimal\\s*\\(\\s*[0-9])(\\w+(?:`?[-.]`?\\w+)*`?)\\s*\\(",
 			"end": "\\)",
 			"contentName": "meta.function.parameters.avro",
 			"beginCaptures": {
@@ -436,7 +479,7 @@
 					"name": "meta.function.name.avro",
 					"patterns": [{
 						"name":"entity.name.function.avro",
-						"match": "\\w+"
+						"match": "\\w+(?:`?[-.]`?\\w+)*"
 					}]
 				}
 			},
