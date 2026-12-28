@@ -1,19 +1,35 @@
 {
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-    "name": "hunspell",
-    "patterns": [
-        {
-            "match": "^\\s*\\d+\\s*$",
+    "name": "Hunspell Dictionary",
+    "patterns": [{ "include": "#count" }, { "include": "#word" }, { "include": "#field" }, { "include": "#field-alias" }],
+    "repository": {
+        "count": {
+            "comment": "The number of words, only on the first line",
+            "match": "\\A\\s*\\d+(?=\\s|$)",
             "name": "constant.numeric"
         },
-        {
-            "match": "^([^\\s/]+)(?:([/])(\\S+))?",
+        "word": {
+            "comment": "A word can contain spaces and \\/, and can start with a slash. It ends at a slash, a tab, or a field. A field has a two-character name, such as po:noun",
+            "match": "^((?!\\t)(?:\\\\/|.)(?:(?!(?<![ \\t])[ \\t]+[^ \\t]{2}:)(?:\\\\/|[^/\\t\\r\\n]))*)(?:(/)(\\S+))?",
             "captures": {
                 "1": { "name": "string" },
                 "2": { "name": "keyword.operator" },
                 "3": { "name": "variable" }
             }
+        },
+        "field": {
+            "match": "(?<=\\s)([^\\s:]+)(:)(\\S+)",
+            "captures": {
+                "1": { "name": "keyword.control" },
+                "2": { "name": "keyword.operator" },
+                "3": { "name": "string" }
+            }
+        },
+        "field-alias": {
+            "comment": "The number of an AM line in the .aff file",
+            "match": "(?<=\\t)\\d+(?=\\s*$)",
+            "name": "constant.numeric"
         }
-    ],
+    },
     "scopeName": "source.hunspell.dic"
 }
